@@ -37,8 +37,6 @@ pip install "clipforge[url]"
 clipforge --web        # http://127.0.0.1:7861
 ```
 
-![ClipForge WebUI](examples/webui.png)
-
 A dark, professional screen: paste a link or choose a file, **all captions
 list with timestamps**, **type a word to find the moment** or click a
 transcript line, **preview the captions on the video**, pick a style and
