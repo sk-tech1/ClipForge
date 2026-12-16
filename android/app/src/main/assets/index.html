@@ -1,0 +1,1667 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipForge — Long video to viral Shorts</title>
+<style>
+:root{--bg:#0a0e16;--panel:#111827;--line:#1f2937;--text:#f3f4f6;--muted:#9ca3af;--accent:#f59e0b;--good:#34d399}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(700px 400px at 90% -10%,rgba(139,92,246,.25),transparent 60%),var(--bg);color:var(--text);font:15px/1.55 system-ui,Roboto,sans-serif;padding:18px}
+header{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.logo{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#f59e0b,#8b5cf6)}
+h1{margin:0;font-size:22px}h1 span{color:var(--accent)}
+.tag{color:var(--muted);font-size:12.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.card h2{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 12px}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+input,select{width:100%;background:#0b1220;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font-size:15px}
+button{width:100%;border:0;border-radius:11px;padding:13px;font-weight:700;font-size:15px;margin-top:14px;cursor:pointer}
+.primary{color:#161006;background:linear-gradient(135deg,#fbbf24,#f59e0b)}
+.ghost{background:#1f2937;color:var(--text)}
+button:disabled{opacity:.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+video,iframe,#ytwrap{width:100%;height:100%;border-radius:14px;background:#000;overflow:hidden}
+video{display:block;object-fit:contain}
+#ytwrap iframe{width:100%;height:100%;display:block}
+iframe{border:0;display:none}
+.hint{color:var(--muted);font-size:12.5px;margin-top:8px}
+.stage{position:relative;background:#000;border-radius:14px;overflow:hidden;margin:0 auto;width:100%}
+.stage.f916{aspect-ratio:9/16;width:min(100%,36.6vh)}
+.stage.f169{aspect-ratio:16/9}
+.stage.f11{aspect-ratio:1/1;width:min(100%,65vh)}
+.fmtGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:6px 0 12px}
+.fmtBtn{margin:0;padding:12px 4px;background:#0b1220;color:var(--text);border:2px solid var(--line);font-weight:700;font-size:14px}
+.fmtBtn.sel{border-color:var(--accent);background:rgba(245,158,11,.14);color:var(--accent)}
+.fmtBtn small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:2px}
+.fmtBtn.sel small{color:var(--accent)}
+#cap{position:absolute;left:6%;right:6%;bottom:8%;text-align:center;font-weight:900;font-size:24px;color:#FFD400;text-shadow:2px 2px 0 #000,-1px -1px 0 #000;pointer-events:none;text-transform:uppercase}
+.line{display:flex;gap:10px;width:100%;text-align:left;background:transparent;color:var(--text);border:1px solid transparent;padding:9px;border-radius:9px;margin:0;font-weight:400}
+.line.sel{border-color:var(--accent);background:rgba(245,158,11,.09)}
+.time{color:var(--accent);font-size:12px;white-space:nowrap}
+#transcript{max-height:320px;overflow:auto}
+.empty,.status{color:var(--muted);font-size:13.5px;margin-top:10px}
+.status.ok{color:var(--good)}.status.err{color:#f87171}
+footer{color:var(--muted);text-align:center;font-size:12.5px;padding:6px}
+#styleList{max-height:420px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;padding:2px}
+.styleItem{display:block;width:100%;text-align:center;background:linear-gradient(160deg,#1e293b,#0b1220);color:var(--text);border:2px solid var(--line);padding:0;margin:0;font-weight:600;border-radius:14px;overflow:hidden}
+.styleItem.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(245,158,11,.45)}
+.stylePreview{display:flex;align-items:center;justify-content:center;min-height:74px;padding:14px 8px;background:radial-gradient(180px 90px at 50% 0%,rgba(139,92,246,.35),transparent),linear-gradient(180deg,#243044,#101827)}
+.styleSample{font-size:19px;line-height:1.25;word-break:break-word}
+.styleName{display:block;padding:8px 6px;font-size:12px;color:var(--muted);background:rgba(0,0,0,.25)}
+.styleItem.sel .styleName{color:var(--accent)}
+.swatch{display:none}
+#cap span{display:inline-block;transition:transform .12s,color .12s}
+@keyframes capFade{from{opacity:0}to{opacity:1}}
+@keyframes capSlide{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes capBounce{0%{transform:scale(.55)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes capPunch{0%{transform:scale(1.45)}100%{transform:scale(1)}}
+.anim-fade{animation:capFade .35s ease}
+.anim-slide-up{animation:capSlide .35s ease}
+.anim-bounce{animation:capBounce .45s ease}
+.anim-scale-punch{animation:capPunch .3s ease}
+#cap{z-index:5}
+textarea{width:100%;background:#0b1220;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font-size:15px;font-family:inherit}
+input[type=color]{height:46px;padding:4px}
+input[type=range]{padding:0}
+.check{display:flex;align-items:center;gap:10px;color:var(--text);font-size:14px}
+.check input{width:auto}
+#diag{display:none}
+.langGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
+.langBtn{margin:0;padding:12px 8px;background:#0b1220;color:var(--text);border:2px solid var(--line);font-weight:600}
+.langBtn.sel{border-color:var(--accent);background:rgba(245,158,11,.14);color:var(--accent)}
+.seoField{margin-top:4px}
+.copyBtn{margin-top:8px;padding:10px;background:#1f2937;color:var(--text)}
+.tlWrap{margin-top:14px}
+.tlLabels{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12.5px;margin-bottom:6px}
+.tlLabels b{color:var(--accent)}
+.tlTrack{position:relative;height:56px;background:#0b1220;border:1px solid var(--line);border-radius:12px;touch-action:none;overflow:hidden}
+.tlTrack:before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:#1f2937;border-radius:3px}
+.tlSel{position:absolute;top:0;bottom:0;background:rgba(245,158,11,.28);border-left:2px solid var(--accent);border-right:2px solid var(--accent);cursor:grab;touch-action:none}
+.tlHandle{position:absolute;top:0;bottom:0;width:30px;margin-left:-15px;background:linear-gradient(180deg,#fbbf24,#f59e0b);border-radius:9px;cursor:ew-resize;touch-action:none;z-index:3;display:grid;place-items:center;color:#161006;font-weight:900;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.tlPlay{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#fff;z-index:2;pointer-events:none;box-shadow:0 0 6px rgba(255,255,255,.8)}
+#autoBtnTop,#autoBtn{display:block;visibility:visible}
+#autoBtnTop.noCaps{outline:3px solid #fff;box-shadow:0 0 0 5px rgba(245,158,11,.55);font-size:17px;padding:16px}
+pre{white-space:pre-wrap;background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12.5px;color:#d1d5db;max-height:260px;overflow:auto;display:none}
+#autoBar{position:fixed;left:10px;right:10px;bottom:10px;z-index:99;
+background:#141a2e;border:1px solid #f5a623;border-radius:12px;
+padding:10px 12px;display:none;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+#autoBarText{font-size:13px;color:#fff;margin-bottom:6px}
+#autoBarTrack{height:8px;background:#2a3352;border-radius:4px;overflow:hidden}
+#autoBarFill{height:100%;width:0%;background:#f5a623;transition:width .4s}
+</style></head><body>
+<header><div class="logo">✂️</div><div><h1>Clip<span>Forge</span></h1>
+<div class="tag">Long video → viral Shorts · exact moments · complete sentences</div></div></header>
+
+<section class="card"><h2>1 · Load video</h2>
+<label>Paste a video link</label>
+<input id="url" type="url" inputmode="url" autocomplete="off" placeholder="YouTube, Vimeo, or direct .mp4 / .webm link">
+<button class="primary" id="urlBtn">Load link</button>
+<div class="hint">All links can be clipped on this phone: pick Start–End (or tap a transcript line), then Create clip. Only clip videos you have the right to use.</div>
+<label>Or choose a video file</label>
+<input id="file" type="file" accept="video/*">
+<label>Caption / SEO language — tap to change</label>
+<div class="langGrid" id="langGrid"></div>
+<select id="lang" style="display:none">
+<option value="en">English</option>
+<option value="roman-urdu">Roman Urdu</option>
+<option value="ur">Urdu</option>
+<option value="hi">Hindi</option>
+<option value="ar">Arabic</option>
+<option value="es">Spanish</option>
+<option value="tr">Turkish</option>
+<option value="pt">Portuguese</option>
+</select>
+<div class="hint" id="langHint">Changing language reloads the captions and rebuilds the SEO pack in that language.</div>
+<label>Captions file (.srt, optional)</label>
+<input id="srt" type="file" accept=".srt,.vtt,text/plain">
+<div class="status" id="status">Paste a link or pick a video file to begin.</div>
+<pre id="diag"></pre>
+<button class="primary" id="autoBtnTop" type="button">✨ Auto-generate captions (selected part only)</button>
+<div class="hint" id="autoTopHint">This button is always here. If the video has no captions, tap it and the phone will listen to the audio and write captions itself.</div>
+<div class="status" id="autoStatusTop"></div>
+</section>
+
+<section class="card"><h2>Preview — captions on video</h2>
+<label>Format — tap one</label>
+<div class="fmtGrid" id="fmtGrid"></div>
+<label>Video quality — tap one</label>
+<div class="fmtGrid" id="qualGrid"></div>
+<div class="hint" id="qualHint"></div>
+<div class="stage f916" id="stage"><video id="video" controls playsinline crossorigin="anonymous"></video>
+<div id="ytwrap" style="display:none"><div id="ytplayer"></div></div>
+<iframe id="embed" title="Video preview" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+<div id="cap"></div></div>
+<div class="tlWrap">
+<div class="tlLabels"><span>Start <b id="tlStartLabel">0:00</b></span><span id="tlSelLabel">Selected 0:30</span><span>End <b id="tlEndLabel">0:30</b></span></div>
+<div class="tlTrack" id="tlTrack">
+<div class="tlSel" id="tlSel"></div>
+<div class="tlPlay" id="tlPlay"></div>
+<div class="tlHandle" id="tlStartHandle">◂</div>
+<div class="tlHandle" id="tlEndHandle">▸</div>
+</div>
+<div class="hint">Drag the two orange handles to select exactly the part you want. Drag the middle to move the whole selection. The preview plays only the selected part.</div>
+<button class="ghost" id="playSelBtn">▶ Play selected part</button>
+</div>
+</section>
+
+<section class="card"><h2>2 · Find a moment</h2>
+<label>Type a word or phrase</label>
+<input id="find" type="text" placeholder="e.g. elephants">
+<button class="ghost" id="findBtn" disabled>Search transcript</button>
+<div id="moments"></div>
+<button class="primary" id="autoBtn">✨ Auto-generate captions (selected part only)</button>
+<button class="ghost" id="autoFullBtn" type="button">Auto-generate for the whole video (slow)</button>
+<div class="hint">Fast way: select the moment on the timeline first, then tap Auto-generate — only those seconds are listened to, not the whole video. Captions are saved on the phone, so the same video never needs them made twice. It runs in the background; keep using the app. No captions on this video? This listens to the audio on your phone and writes captions itself. English, Roman Urdu, Urdu and Hindi models are built into the app — no download. Spanish/Turkish/Portuguese download a small model once; Arabic downloads a larger model (about 318 MB) once. It works offline and your audio never leaves the phone. If it hears no speech in the chosen language, it automatically tries the other built-in language too.</div>
+<div class="status" id="autoStatus"></div>
+<h2 style="margin-top:20px">Transcript — tap a line to select the moment</h2>
+<div id="transcript"><div class="empty">Add a captions (.srt) file and all captions will appear here with timestamps.</div></div>
+</section>
+
+<section class="card"><h2>Caption editor — edit everything here</h2>
+<div class="hint">Tap any transcript line above, then edit its text and timing here. Style, animation, position, size and colours update live on the preview and are burned into the clip.</div>
+<label>Selected caption text</label>
+<textarea id="edText" rows="2" placeholder="Tap a transcript line, or type a new caption here"></textarea>
+<div class="row"><div><label>Line start (min:sec)</label><input id="edStart" type="text" inputmode="decimal" placeholder="0:05" value="0:00"></div>
+<div><label>Line end (min:sec)</label><input id="edEnd" type="text" inputmode="decimal" placeholder="0:08" value="0:03"></div></div>
+<button class="primary" id="edApply">Apply to selected line</button>
+<div class="row"><button class="ghost" id="edAdd">+ Add as new line</button>
+<button class="ghost" id="edDelete">Delete selected line</button></div>
+<label>Or paste a whole transcript (auto-timed inside Start–End below)</label>
+<textarea id="pasteText" rows="3" placeholder="Paste caption text here, one sentence per line or a paragraph"></textarea>
+<button class="ghost" id="pasteBtn">Make captions from pasted text</button>
+<div class="row"><div><label>Caption position</label>
+<select id="capPos"><option value="bottom">Bottom</option><option value="center">Center</option><option value="top">Top</option></select></div>
+<div><label>Caption size</label><input id="capSize" type="range" min="14" max="44" value="24"></div></div>
+<div class="row"><div><label>Text colour</label><input id="capColor" type="color" value="#FFD400"></div>
+<div><label>Highlight colour</label><input id="capHi" type="color" value="#FFFFFF"></div></div>
+<label class="check"><input type="checkbox" id="capBox"> Background box</label>
+<label class="check"><input type="checkbox" id="capBold" checked> Bold</label>
+<label class="check"><input type="checkbox" id="capUpper" checked> UPPERCASE</label>
+<button class="ghost" id="srtBtn">Download captions (.srt)</button>
+<div class="status" id="edStatus"></div>
+</section>
+
+<section class="card"><h2>3 · Create clip</h2>
+<div class="row"><div><label>Start (min:sec)</label><input id="start" type="text" inputmode="decimal" placeholder="0:05" value="0:00"></div>
+<div><label>End (min:sec)</label><input id="end" type="text" inputmode="decimal" placeholder="0:35" value="0:30"></div></div>
+<div class="hint">Type minutes:seconds like 1:30 — or plain seconds like 90.</div>
+<label>Caption style — tap a card, it looks exactly like the preview</label>
+<input id="styleSearch" type="search" placeholder="Search styles… e.g. neon, karaoke, urdu">
+<div id="styleList"></div>
+<div class="status" id="styleStatus"></div>
+<label>Caption animation</label>
+<select id="animation">
+<option value="none">None</option>
+<option value="word-pop">Word-by-word pop</option>
+<option value="karaoke">Karaoke highlight</option>
+<option value="fade">Fade in</option>
+<option value="slide-up">Slide up</option>
+<option value="bounce">Bounce</option>
+<option value="typewriter">Typewriter</option>
+<option value="scale-punch">Scale punch</option>
+</select>
+<button class="ghost" id="previewBtn" disabled>Preview captions</button>
+<button class="primary" id="clipBtn" disabled>⚡ Create clip</button>
+<div class="status" id="clipStatus"></div>
+</section>
+
+<section class="card" id="seoCard"><h2>4 · SEO pack — copy &amp; paste</h2>
+<div class="hint">Ready before and after the clip. It updates itself from your captions, Start–End and language. Edit any box, then copy.</div>
+<label>Title</label><textarea class="seoField" id="seoTitle" rows="2"></textarea>
+<button class="copyBtn" data-copy="seoTitle">📋 Copy title</button>
+<label>Description</label><textarea class="seoField" id="seoDesc" rows="4"></textarea>
+<button class="copyBtn" data-copy="seoDesc">📋 Copy description</button>
+<label>Hashtags</label><textarea class="seoField" id="seoHash" rows="2"></textarea>
+<button class="copyBtn" data-copy="seoHash">📋 Copy hashtags</button>
+<label>Tags (one block, commas)</label><textarea class="seoField" id="seoTags" rows="2"></textarea>
+<button class="copyBtn" data-copy="seoTags">📋 Copy tags</button>
+<label>First comment (pin this)</label><textarea class="seoField" id="seoComment" rows="2"></textarea>
+<button class="copyBtn" data-copy="seoComment">📋 Copy first comment</button>
+<button class="primary" id="seoCopyAll">📋 Copy full SEO pack</button>
+<button class="ghost" id="seoRegen">↻ Regenerate from captions</button>
+<div class="status" id="seoStatus"></div>
+</section>
+<div id="autoBar"><div id="autoBarText">Making captions…</div>
+<div id="autoBarTrack"><div id="autoBarFill"></div></div></div>
+<footer>ClipForge open-source · your video never leaves your phone</footer>
+<script>
+const $=id=>document.getElementById(id);
+let segs=[],mode='none',embedId='',selIdx=-1,forceText='',captionsDirty=false,videoKey='',segsSource='',segsLang='',captionCache={},translatingCaptions=false,pendingLang='';
+const STYLES=[{"name": "viral-yellow-pop", "font": "DejaVu Sans", "size": 76, "primary": "FFE600", "highlight": "FF3D00", "outline": "000000", "outline_width": 7, "shadow": 3, "box": null, "alignment": 2, "margin_v": 380, "bold": true, "italic": false, "karaoke": true, "uppercase": true}, {"name": "karaoke-gold", "font": "DejaVu Sans", "size": 70, "primary": "FFFFFF", "highlight": "FFC400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 340, "bold": true, "italic": false, "karaoke": true, "uppercase": true}, {"name": "clean-subtitle", "font": "DejaVu Sans", "size": 56, "primary": "FFFFFF", "highlight": "FFD400", "outline": "000000", "outline_width": 0, "shadow": 2, "box": "000000", "alignment": 2, "margin_v": 260, "bold": false, "italic": false, "karaoke": false, "uppercase": false}, {"name": "bold-white-stroke", "font": "DejaVu Sans", "size": 80, "primary": "FFFFFF", "highlight": "00E5FF", "outline": "000000", "outline_width": 9, "shadow": 2, "box": null, "alignment": 2, "margin_v": 400, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "sunset-pop", "font": "DejaVu Sans", "size": 70, "primary": "FFAB40", "highlight": "FF1744", "outline": "3E2723", "outline_width": 5, "shadow": 3, "box": null, "alignment": 2, "margin_v": 340, "bold": true, "italic": false, "karaoke": true, "uppercase": true}, {"name": "mint-fresh", "font": "DejaVu Sans", "size": 66, "primary": "B9F6CA", "highlight": "00E676", "outline": "00331A", "outline_width": 4, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": true, "uppercase": false}, {"name": "royal-purple", "font": "DejaVu Sans", "size": 68, "primary": "EA80FC", "highlight": "FFD740", "outline": "2A0A4D", "outline_width": 5, "shadow": 3, "box": null, "alignment": 2, "margin_v": 340, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "red-punch", "font": "DejaVu Sans", "size": 74, "primary": "FF1744", "highlight": "FFFFFF", "outline": "000000", "outline_width": 7, "shadow": 3, "box": null, "alignment": 2, "margin_v": 380, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "sky-clean", "font": "DejaVu Sans", "size": 64, "primary": "E1F5FE", "highlight": "03A9F4", "outline": "0D2B45", "outline_width": 4, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": true, "uppercase": false}, {"name": "mono-type", "font": "DejaVu Sans Mono", "size": 58, "primary": "CCFF90", "highlight": "FFD400", "outline": "000000", "outline_width": 0, "shadow": 2, "box": "102010", "alignment": 2, "margin_v": 300, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "hormozi-yellow", "font": "DejaVu Sans", "size": 72, "primary": "FFD400", "highlight": "FFFFFF", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 380, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "mrbeast-bold", "font": "DejaVu Sans", "size": 78, "primary": "FFFFFF", "highlight": "FFD400", "outline": "000000", "outline_width": 8, "shadow": 2, "box": null, "alignment": 2, "margin_v": 420, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "karaoke-pop", "font": "DejaVu Sans", "size": 68, "primary": "FFFFFF", "highlight": "00E5FF", "outline": "000000", "outline_width": 5, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": true, "uppercase": false}, {"name": "karaoke-yellow", "font": "DejaVu Sans", "size": 68, "primary": "FFFFFF", "highlight": "FFD400", "outline": "000000", "outline_width": 5, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": true, "uppercase": true}, {"name": "minimal-white", "font": "DejaVu Sans", "size": 52, "primary": "FFFFFF", "highlight": "FFD400", "outline": "000000", "outline_width": 2, "shadow": 0, "box": null, "alignment": 2, "margin_v": 240, "bold": false, "italic": false, "karaoke": false, "uppercase": false}, {"name": "neon-glow", "font": "DejaVu Sans", "size": 66, "primary": "39FF14", "highlight": "FF10F0", "outline": "0A2A0A", "outline_width": 3, "shadow": 4, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "neon-pink", "font": "DejaVu Sans", "size": 66, "primary": "FF71CE", "highlight": "01CDFE", "outline": "2A0A2A", "outline_width": 3, "shadow": 4, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "typewriter", "font": "DejaVu Sans Mono", "size": 56, "primary": "00FF66", "highlight": "FFD400", "outline": "000000", "outline_width": 0, "shadow": 2, "box": "000000", "alignment": 2, "margin_v": 320, "bold": false, "italic": false, "karaoke": false, "uppercase": false}, {"name": "cinematic", "font": "DejaVu Serif", "size": 54, "primary": "FFFFFF", "highlight": "FFD400", "outline": "000000", "outline_width": 2, "shadow": 2, "box": null, "alignment": 2, "margin_v": 200, "bold": false, "italic": true, "karaoke": false, "uppercase": false}, {"name": "news-ticker", "font": "DejaVu Sans", "size": 56, "primary": "FFFFFF", "highlight": "FFD400", "outline": "000000", "outline_width": 0, "shadow": 2, "box": "C00000", "alignment": 2, "margin_v": 120, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "podcast-clean", "font": "DejaVu Sans", "size": 58, "primary": "FFFFFF", "highlight": "FFD400", "outline": "000000", "outline_width": 0, "shadow": 2, "box": "000000", "alignment": 2, "margin_v": 300, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "podcast-yellow", "font": "DejaVu Sans", "size": 58, "primary": "000000", "highlight": "FFD400", "outline": "FFD400", "outline_width": 0, "shadow": 2, "box": "FFD400", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "top-banner", "font": "DejaVu Sans", "size": 64, "primary": "FFFFFF", "highlight": "FFD400", "outline": "000000", "outline_width": 4, "shadow": 2, "box": null, "alignment": 8, "margin_v": 180, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "center-punch", "font": "DejaVu Sans", "size": 84, "primary": "FFFFFF", "highlight": "FFD400", "outline": "000000", "outline_width": 8, "shadow": 2, "box": null, "alignment": 5, "margin_v": 0, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "bottom-safe", "font": "DejaVu Sans", "size": 60, "primary": "FFFFFF", "highlight": "FFD400", "outline": "000000", "outline_width": 4, "shadow": 2, "box": null, "alignment": 2, "margin_v": 520, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "red-alert", "font": "DejaVu Sans", "size": 72, "primary": "FF2222", "highlight": "FFFFFF", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "gold-luxury", "font": "DejaVu Serif", "size": 62, "primary": "D4AF37", "highlight": "FFD400", "outline": "3A2A00", "outline_width": 3, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "ice-blue", "font": "DejaVu Sans", "size": 64, "primary": "AEE9FF", "highlight": "FFFFFF", "outline": "00334D", "outline_width": 4, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "fire-orange", "font": "DejaVu Sans", "size": 68, "primary": "FF7B00", "highlight": "FFE600", "outline": "4D1A00", "outline_width": 4, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "purple-haze", "font": "DejaVu Sans", "size": 64, "primary": "C77DFF", "highlight": "FFFFFF", "outline": "2A0A4D", "outline_width": 4, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "green-screen", "font": "DejaVu Sans Mono", "size": 56, "primary": "00FF41", "highlight": "FFD400", "outline": "003B00", "outline_width": 4, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "retro-vhs", "font": "DejaVu Sans Mono", "size": 58, "primary": "FFF6D5", "highlight": "FFD400", "outline": "7A2E2E", "outline_width": 4, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": true, "karaoke": false, "uppercase": false}, {"name": "comic-pop", "font": "DejaVu Sans", "size": 74, "primary": "FFF200", "highlight": "FFD400", "outline": "000000", "outline_width": 7, "shadow": 4, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "soft-shadow", "font": "DejaVu Sans", "size": 58, "primary": "FFFFFF", "highlight": "FFD400", "outline": "000000", "outline_width": 0, "shadow": 6, "box": null, "alignment": 2, "margin_v": 320, "bold": false, "italic": false, "karaoke": false, "uppercase": false}, {"name": "outline-only", "font": "DejaVu Sans", "size": 70, "primary": "FFFFFF", "highlight": "FFD400", "outline": "000000", "outline_width": 10, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "karaoke-fire", "font": "DejaVu Sans", "size": 70, "primary": "FFFFFF", "highlight": "FF4500", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": true, "uppercase": true}, {"name": "karaoke-mint", "font": "DejaVu Sans", "size": 64, "primary": "EFFFFF", "highlight": "2EE6A8", "outline": "000000", "outline_width": 4, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": true, "uppercase": false}, {"name": "karaoke-royal", "font": "DejaVu Sans", "size": 66, "primary": "FFFFFF", "highlight": "7B2FF7", "outline": "000000", "outline_width": 4, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": true, "uppercase": false}, {"name": "urdu-classic", "font": "DejaVu Sans", "size": 66, "primary": "FFF8E1", "highlight": "FFD400", "outline": "000000", "outline_width": 5, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "urdu-green", "font": "DejaVu Sans", "size": 62, "primary": "FFFFFF", "highlight": "00C853", "outline": "000000", "outline_width": 0, "shadow": 2, "box": "004D40", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "crimson-bold", "font": "DejaVu Sans", "size": 68, "primary": "DC143C", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "crimson-box", "font": "DejaVu Sans", "size": 60, "primary": "FFFFFF", "highlight": "FFD400", "outline": "DC143C", "outline_width": 0, "shadow": 2, "box": "DC143C", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "royal-blue-bold", "font": "DejaVu Sans", "size": 68, "primary": "4169E1", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "royal-blue-box", "font": "DejaVu Sans", "size": 60, "primary": "FFFFFF", "highlight": "FFD400", "outline": "4169E1", "outline_width": 0, "shadow": 2, "box": "4169E1", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "emerald-bold", "font": "DejaVu Sans", "size": 68, "primary": "00A86B", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "emerald-box", "font": "DejaVu Sans", "size": 60, "primary": "FFFFFF", "highlight": "FFD400", "outline": "00A86B", "outline_width": 0, "shadow": 2, "box": "00A86B", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "amber-bold", "font": "DejaVu Sans", "size": 68, "primary": "FFBF00", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "amber-box", "font": "DejaVu Sans", "size": 60, "primary": "000000", "highlight": "FFD400", "outline": "FFBF00", "outline_width": 0, "shadow": 2, "box": "FFBF00", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "magenta-bold", "font": "DejaVu Sans", "size": 68, "primary": "FF00FF", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "magenta-box", "font": "DejaVu Sans", "size": 60, "primary": "FFFFFF", "highlight": "FFD400", "outline": "FF00FF", "outline_width": 0, "shadow": 2, "box": "FF00FF", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "cyan-bold", "font": "DejaVu Sans", "size": 68, "primary": "00FFFF", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "cyan-box", "font": "DejaVu Sans", "size": 60, "primary": "FFFFFF", "highlight": "FFD400", "outline": "00FFFF", "outline_width": 0, "shadow": 2, "box": "00FFFF", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "lime-bold", "font": "DejaVu Sans", "size": 68, "primary": "BFFF00", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "lime-box", "font": "DejaVu Sans", "size": 60, "primary": "000000", "highlight": "FFD400", "outline": "BFFF00", "outline_width": 0, "shadow": 2, "box": "BFFF00", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "coral-bold", "font": "DejaVu Sans", "size": 68, "primary": "FF7F50", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "coral-box", "font": "DejaVu Sans", "size": 60, "primary": "FFFFFF", "highlight": "FFD400", "outline": "FF7F50", "outline_width": 0, "shadow": 2, "box": "FF7F50", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "violet-bold", "font": "DejaVu Sans", "size": 68, "primary": "8F00FF", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "violet-box", "font": "DejaVu Sans", "size": 60, "primary": "FFFFFF", "highlight": "FFD400", "outline": "8F00FF", "outline_width": 0, "shadow": 2, "box": "8F00FF", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "turquoise-bold", "font": "DejaVu Sans", "size": 68, "primary": "40E0D0", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "turquoise-box", "font": "DejaVu Sans", "size": 60, "primary": "FFFFFF", "highlight": "FFD400", "outline": "40E0D0", "outline_width": 0, "shadow": 2, "box": "40E0D0", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "rose-bold", "font": "DejaVu Sans", "size": 68, "primary": "FF007F", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "rose-box", "font": "DejaVu Sans", "size": 60, "primary": "FFFFFF", "highlight": "FFD400", "outline": "FF007F", "outline_width": 0, "shadow": 2, "box": "FF007F", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "sky-bold", "font": "DejaVu Sans", "size": 68, "primary": "87CEEB", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "sky-box", "font": "DejaVu Sans", "size": 60, "primary": "000000", "highlight": "FFD400", "outline": "87CEEB", "outline_width": 0, "shadow": 2, "box": "87CEEB", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "peach-bold", "font": "DejaVu Sans", "size": 68, "primary": "FFDAB9", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "peach-box", "font": "DejaVu Sans", "size": 60, "primary": "000000", "highlight": "FFD400", "outline": "FFDAB9", "outline_width": 0, "shadow": 2, "box": "FFDAB9", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "mint-bold", "font": "DejaVu Sans", "size": 68, "primary": "98FF98", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "mint-box", "font": "DejaVu Sans", "size": 60, "primary": "000000", "highlight": "FFD400", "outline": "98FF98", "outline_width": 0, "shadow": 2, "box": "98FF98", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "lavender-bold", "font": "DejaVu Sans", "size": 68, "primary": "E6E6FA", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "lavender-box", "font": "DejaVu Sans", "size": 60, "primary": "000000", "highlight": "FFD400", "outline": "E6E6FA", "outline_width": 0, "shadow": 2, "box": "E6E6FA", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "bronze-bold", "font": "DejaVu Sans", "size": 68, "primary": "CD7F32", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "bronze-box", "font": "DejaVu Sans", "size": 60, "primary": "FFFFFF", "highlight": "FFD400", "outline": "CD7F32", "outline_width": 0, "shadow": 2, "box": "CD7F32", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "silver-bold", "font": "DejaVu Sans", "size": 68, "primary": "C0C0C0", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "silver-box", "font": "DejaVu Sans", "size": 60, "primary": "000000", "highlight": "FFD400", "outline": "C0C0C0", "outline_width": 0, "shadow": 2, "box": "C0C0C0", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "olive-bold", "font": "DejaVu Sans", "size": 68, "primary": "B5C000", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "olive-box", "font": "DejaVu Sans", "size": 60, "primary": "FFFFFF", "highlight": "FFD400", "outline": "B5C000", "outline_width": 0, "shadow": 2, "box": "B5C000", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "navy-pop-bold", "font": "DejaVu Sans", "size": 68, "primary": "7FB2FF", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": true}, {"name": "navy-pop-box", "font": "DejaVu Sans", "size": 60, "primary": "FFFFFF", "highlight": "FFD400", "outline": "7FB2FF", "outline_width": 0, "shadow": 2, "box": "7FB2FF", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "blood-orange-bold", "font": "DejaVu Sans", "size": 68, "primary": "FF4D00", "highlight": "FFD400", "outline": "000000", "outline_width": 6, "shadow": 2, "box": null, "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}, {"name": "blood-orange-box", "font": "DejaVu Sans", "size": 60, "primary": "FFFFFF", "highlight": "FFD400", "outline": "FF4D00", "outline_width": 0, "shadow": 2, "box": "FF4D00", "alignment": 2, "margin_v": 320, "bold": true, "italic": false, "karaoke": false, "uppercase": false}];
+let curStyle=STYLES[0];
+const LANGS={
+en:{name:'English',comment:'Do you agree or not? Tell me in the comments 👇',tags:'shorts, viral, clip, fyp, trending, viralshorts',hash:'#shorts #viral #trending #fyp',desc:'Watch till the end — the best part is at the end.'},
+'roman-urdu':{name:'Roman Urdu',comment:'Aap ke khayal me ye baat sahi hai ya ghalat? Comment me batao 👇',tags:'shorts, viral, urdu, pakistan, romanurdu, viralshorts',hash:'#shorts #viral #urdu #pakistan',desc:'Aakhir tak dekho — sab se best hissa aakhir me hai.'},
+ur:{name:'Urdu',comment:'آپ کے خیال میں یہ بات صحیح ہے یا غلط؟ کمنٹ میں بتائیں 👇',tags:'shorts, viral, urdu, pakistan, viralshorts',hash:'#shorts #viral #urdu #pakistan',desc:'آخر تک دیکھیں — سب سے بہترین حصہ آخر میں ہے۔'},
+hi:{name:'Hindi',comment:'Aapko kya lagta hai, ye sahi hai ya galat? Comment karo 👇',tags:'shorts, viral, hindi, india, viralshorts',hash:'#shorts #viral #hindi #india',desc:'Aakhir tak dekho — sabse best hissa aakhir me hai.'},
+ar:{name:'Arabic',comment:'هل توافق أم لا؟ أخبرني في التعليقات 👇',tags:'shorts, viral, arabic, viralshorts',hash:'#shorts #viral #arabic',desc:'شاهد حتى النهاية — أفضل جزء في النهاية.'},
+es:{name:'Spanish',comment:'¿Estás de acuerdo o no? Cuéntame en los comentarios 👇',tags:'shorts, viral, espanol, viralshorts',hash:'#shorts #viral #espanol',desc:'Mira hasta el final — la mejor parte está al final.'},
+tr:{name:'Turkish',comment:'Katılıyor musun? Yorumlarda söyle 👇',tags:'shorts, viral, turkce, viralshorts',hash:'#shorts #viral #turkce',desc:'Sonuna kadar izle — en iyi kısmı sonda.'},
+pt:{name:'Portuguese',comment:'Você concorda ou não? Me conta nos comentários 👇',tags:'shorts, viral, portugues, viralshorts',hash:'#shorts #viral #portugues',desc:'Assista até o fim — a melhor parte está no fim.'}};
+const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${(s%60).toFixed(2).padStart(5,'0')}`;
+// Accepts plain seconds (90, 90.5), min:sec (1:30, 1:30.5) and h:min:sec.
+function parseTime(v){if(v==null)return NaN;const t=String(v).trim();if(!t)return NaN;
+if(!t.includes(':'))return parseFloat(t);
+const parts=t.split(':');if(parts.length>3)return NaN;let sec=0;
+for(const part of parts){const n=parseFloat(part);if(isNaN(n)||n<0)return NaN;sec=sec*60+n}
+return sec}
+function fmtInput(s){s=Math.max(0,s||0);const m=Math.floor(s/60),r=s-m*60;
+return m+':'+(r<10?'0':'')+r.toFixed(2).replace(/\.?0+$/,'')}
+function status(m,cls=''){const e=$('status');e.textContent=m;e.className='status '+cls}
+function enableButtons(){$('findBtn').disabled=false;
+$('previewBtn').disabled=false;
+$('clipBtn').disabled=false}
+// Captions are kept safe: an empty/failed load never wipes captions the
+// user already has or edited, and every change is saved on the phone so
+// reopening the same video brings the captions back.
+function detectSegsLang(list){
+const text=(list||[]).slice(0,25).map(x=>x.text||'').join(' ');
+if(/[\u0900-\u097F]/.test(text))return 'hi';
+if(/[\u0600-\u06FF]/.test(text))
+return /[ےڑھٹڈچپگں]/.test(text)?'ur':'ar';
+return ''}
+function persistSegs(){try{if(videoKey&&segs.length){
+localStorage.setItem('cf-segs-'+videoKey,
+JSON.stringify({lang:segsLang,segs}));
+const all=Object.assign({},captionCache);
+if(segsLang)all[segsLang]=segs;
+localStorage.setItem('cf-cache-'+videoKey,JSON.stringify(all));
+}}catch(e){}}
+function restoreSegs(){try{if(!videoKey)return false;
+const raw=localStorage.getItem('cf-segs-'+videoKey);if(!raw)return false;
+const parsed=JSON.parse(raw);
+const arr=Array.isArray(parsed)?parsed:parsed.segs;
+if(!Array.isArray(arr)||!arr.length)return false;
+segs=arr;segsLang=(Array.isArray(parsed)?'':parsed.lang)||detectSegsLang(segs);
+captionCache={};
+try{const c=JSON.parse(localStorage.getItem('cf-cache-'+videoKey)||'{}');
+for(const k of Object.keys(c))if(Array.isArray(c[k])&&c[k].length)
+captionCache[k]=c[k]}catch(e){}
+if(segsLang)captionCache[segsLang]=segs;
+segsSource='saved';renderTranscript();return true}catch(e){return false}}
+function setSegs(next,source,lang){
+if(!next||!next.length){
+if(segs.length){status('No new captions loaded — your '+segs.length
++' existing caption lines are kept safe.','ok');renderTranscript()}
+return false}
+if(captionsDirty&&source==='load'){
+status('Captions loaded, but your edited lines are kept — '
++'tap Auto-generate or load a .srt file to replace them.','ok');
+renderTranscript();return false}
+segs=next.slice().sort((a,b)=>a.start-b.start);segsSource=source||'';
+segsLang=lang||next.lang||detectSegsLang(segs);
+if(segsLang)captionCache[segsLang]=segs;
+selIdx=-1;persistSegs();renderTranscript();return true}
+// Urdu script -> Roman Urdu (approximate, editable in the editor).
+function urduToRoman(t){
+const map={'ا':'a','آ':'aa','ب':'b','پ':'p','ت':'t','ٹ':'t','ث':'s',
+'ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ڈ':'d','ذ':'z','ر':'r',
+'ڑ':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t',
+'ظ':'z','ع':'','غ':'gh','ف':'f','ق':'q','ک':'k','گ':'g','ل':'l',
+'م':'m','ن':'n','ں':'n','و':'o','ہ':'h','ھ':'h','ء':'','ی':'i',
+'ے':'e','ؤ':'o','ئ':'i','َ':'a','ِ':'i','ُ':'u','ّ':'','ْ':'',
+'۔':'.','،':',','؟':'?'};
+let out='';for(const c of String(t))out+=map[c]!==undefined?map[c]:c;
+return out.replace(/\s+/g,' ').trim()}
+// Script-only conversions that need no network: Hindi <-> Roman Urdu /
+// Urdu script and Urdu script -> Roman Urdu are the same spoken language.
+function convertCaptionScript(list,from,to){
+let fn=null;
+if(from==='hi'&&to==='roman-urdu')fn=devaToRoman;
+else if(from==='hi'&&to==='ur')fn=devaToUrdu;
+else if(from==='ur'&&to==='roman-urdu')fn=urduToRoman;
+if(!fn)return null;
+const out=list.map(x=>({start:x.start,end:x.end,text:fn(x.text)}))
+.filter(x=>x.text);
+out.lang=to;return out.length?out:null}
+async function googleTranslate(text,sl,tl){
+const url='https://translate.googleapis.com/translate_a/single'
++'?client=gtx&sl='+encodeURIComponent(sl)+'&tl='+encodeURIComponent(tl)
++'&dt=t&q='+encodeURIComponent(text);
+const raw=await nativeFetch(url);
+if(!raw)throw new Error('translation service gave no answer');
+const j=JSON.parse(raw);
+const out=((j&&j[0])||[]).map(x=>x&&x[0]||'').join('');
+if(!out.trim())throw new Error('translation came back empty');
+return out}
+async function myMemoryTranslate(text,sl,tl){
+const pair=(sl==='auto'?'en':sl)+'|'+tl;
+const url='https://api.mymemory.translated.net/get?q='
++encodeURIComponent(text)+'&langpair='+encodeURIComponent(pair);
+const raw=await nativeFetch(url);
+if(!raw)throw new Error('backup translation gave no answer');
+const j=JSON.parse(raw);
+const out=j&&j.responseData&&j.responseData.translatedText||'';
+if(!out.trim()||/MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(out))
+throw new Error('backup translation unavailable');
+return out}
+async function translateOneLine(text,sl,tl){
+try{return await googleTranslate(text,sl,tl)}
+catch(e){return myMemoryTranslate(text,sl,tl)}}
+async function translateTexts(texts,sl,tl,onProgress){
+const out=new Array(texts.length);
+let i=0;
+while(i<texts.length){
+let j=i,chars=0;
+while(j<texts.length&&j-i<20&&chars+texts[j].length<1200){
+chars+=texts[j].length+1;j++}
+const group=texts.slice(i,j);
+let done=null;
+if(group.length>1){
+try{const joined=await googleTranslate(group.join('\n'),sl,tl);
+const parts=joined.split('\n').map(x=>x.trim());
+if(parts.length===group.length&&parts.every(Boolean))done=parts}catch(e){}}
+if(!done){done=[];
+for(const text of group)done.push((await translateOneLine(text,sl,tl)).trim())}
+done.forEach((text,k)=>{out[i+k]=text||texts[i+k]});
+i=j;
+if(onProgress)onProgress(i,texts.length)}
+return out}
+// Translate the captions already on screen into the chosen language,
+// keeping every line's timing. This is what makes the caption language
+// buttons change the captions themselves, not only the SEO pack.
+async function translateCaptionsTo(code){
+if(!segs.length||!LANGS[code])return false;
+if(segsLang===code)return true;
+if(translatingCaptions){pendingLang=code;return false}
+const cached=captionCache[code];
+if(cached&&cached.length){
+if(segsLang)captionCache[segsLang]=segs;
+segs=cached;segsLang=code;persistSegs();renderTranscript();
+if(selIdx>=0&&segs[selIdx])loadEditor(selIdx);
+updateSeo();return true}
+translatingCaptions=true;
+let sourceLang=segsLang||detectSegsLang(segs)||'auto';
+let sourceSegs=segs;
+// Roman Urdu is a transliteration, not a good translation source:
+// translate from the cached original (English/Hindi/Urdu) when we have
+// it. Editing clears the cache, so this never uses stale text.
+if(sourceLang==='roman-urdu'&&code!=='roman-urdu'){
+for(const cand of ['en','hi','ur']){
+if(captionCache[cand]&&captionCache[cand].length){
+sourceSegs=captionCache[cand];sourceLang=cand;break}}}
+try{
+status('Translating '+sourceSegs.length+' caption lines to '
++LANGS[code].name+'…');
+let translated=convertCaptionScript(sourceSegs,sourceLang,code);
+if(!translated){
+const tl=code==='roman-urdu'?'hi':code;
+const sl=sourceLang==='roman-urdu'?'auto':sourceLang;
+const texts=await translateTexts(sourceSegs.map(x=>x.text),sl,tl,
+(done,total)=>status('Translating captions to '+LANGS[code].name
++'… '+done+'/'+total+' lines'));
+translated=sourceSegs.map((x,k)=>({start:x.start,end:x.end,
+text:code==='roman-urdu'?devaToRoman(texts[k]):texts[k]}))
+.filter(x=>x.text);
+translated.lang=code}
+if(!translated||!translated.length)
+throw new Error('no translated lines came back');
+const joined=translated.map(x=>x.text).join(' ');
+if((code==='ur'||code==='ar')&&!/[\u0600-\u06FF]/.test(joined))
+throw new Error('translation did not return '+LANGS[code].name+' script');
+if(code==='hi'&&!/[\u0900-\u097F]/.test(joined))
+throw new Error('translation did not return Hindi script');
+if(segsLang)captionCache[segsLang]=segs;
+segs=translated;segsLang=code;captionCache[code]=segs;
+persistSegs();renderTranscript();
+if(selIdx>=0&&segs[selIdx])loadEditor(selIdx);
+updateSeo();
+status('✓ Captions translated to '+LANGS[code].name+' ('
++segs.length+' lines) — SEO pack updated too.','ok');
+return true;
+}catch(e){
+diag('Caption translation to '+LANGS[code].name+' failed: '+e.message);
+status('Could not translate captions to '+LANGS[code].name+' ('
++e.message+'). Your captions are unchanged — check the internet '
++'and tap '+LANGS[code].name+' again.','err');
+return false;
+}finally{translatingCaptions=false;
+if(pendingLang&&pendingLang!==code&&pendingLang!==segsLang){
+const next=pendingLang;pendingLang='';setLanguage(next)}
+else pendingLang=''}}
+async function ensureCaptionsLanguage(){
+const code=$('lang').value;
+if(segs.length&&segsLang!==code)return translateCaptionsTo(code);
+return !!segs.length}
+let ytPlayer=null,ytReady=false,ytPending=null;
+function loadYtApi(){if(window.YT&&YT.Player)return Promise.resolve();
+return new Promise(res=>{window.onYouTubeIframeAPIReady=()=>res();
+const sc=document.createElement('script');
+sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
+setTimeout(res,8000)})}
+async function showYouTube(id,start){
+$('video').pause();$('video').style.display='none';$('cap').style.display='block';
+$('embed').style.display='none';$('embed').src='';
+$('ytwrap').style.display='block';
+await loadYtApi();
+if(window.YT&&YT.Player){
+if(ytPlayer&&ytReady){ytPlayer.loadVideoById({videoId:id,startSeconds:start||0});return}
+ytPending={id,start:start||0};
+if(!ytPlayer){ytPlayer=new YT.Player('ytplayer',{videoId:id,
+playerVars:{rel:0,playsinline:1,origin:location.origin,enablejsapi:1},
+events:{onReady:e=>{ytReady=true;
+if(ytPending)e.target.loadVideoById({videoId:ytPending.id,startSeconds:ytPending.start})},
+onError:()=>status('YouTube could not play this video inside the app. Captions below still work — tap a line to pick the moment, then use the video file or desktop ClipForge to export.','err')}})}
+return}
+// API blocked: plain embed with origin (Error 153 fix)
+$('ytwrap').innerHTML='<iframe title="Video preview" allowfullscreen allow="accelerometer; autoplay; encrypted-media; picture-in-picture" src="https://www.youtube.com/embed/'
++encodeURIComponent(id)+'?rel=0&playsinline=1&origin='+encodeURIComponent(location.origin)
++'"></iframe>'}
+function showVideo(){$('embed').style.display='none';$('embed').src='';$('ytwrap').style.display='none';
+if(ytPlayer&&ytReady)ytPlayer.pauseVideo();
+$('video').style.display='block';$('cap').style.display='block'}
+function showEmbed(src){$('video').pause();$('video').style.display='none';
+$('cap').style.display='block';const f=$('embed');f.src=src;f.style.display='block'}
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+mode='file';embedId='';captionsDirty=false;
+videoKey='file:'+f.name+':'+f.size;showVideo();
+$('video').src=URL.createObjectURL(f);
+const had=segs.length;segs=[];segsLang='';captionCache={};selIdx=-1;
+const restored=restoreSegs();if(!restored)renderTranscript();
+status('✓ '+f.name+' loaded'+(restored?' with your saved captions':'')
++'. No captions? Tap ✨ Auto-generate captions below.','ok');
+enableButtons();if(segs.length)await ensureCaptionsLanguage();
+if(!segs.length)maybeAutoCaptions()};
+function youtubeId(u){const h=u.hostname.replace(/^www\.|^m\./,'');
+if(h==='youtu.be')return u.pathname.split('/')[1]||'';
+if(h.endsWith('youtube.com')||h.endsWith('youtube-nocookie.com')){
+if(u.searchParams.get('v'))return u.searchParams.get('v');
+const m=u.pathname.match(/\/(?:shorts|live|embed|v)\/([\w-]{6,})/);return m?m[1]:''}
+return ''}
+// Native bridge fetch (no CORS). Falls back to plain fetch on desktop.
+// Headers matter: YouTube only returns usable (non PO-token-gated) caption
+// tracks to its iOS and Android VR app clients, and only when the request
+// also carries that client's own User-Agent + X-YouTube-Client-* headers.
+// The old build always sent a Chrome Android UA, so every client body was
+// mismatched and captions came back empty.
+let fetchSeq=0;const fetchWaiters={};
+window.__cfFetch=(id,b64)=>{const w=fetchWaiters[id];if(!w)return;delete fetchWaiters[id];
+try{w(decodeURIComponent(escape(atob(b64))))}catch(e){w('')}};
+function nativeFetch(url,body,headers){
+const hj=headers?JSON.stringify(headers):null;
+if(window.Android&&(hj?(body?Android.fetchJsonH:Android.fetchTextH)
+:(body?Android.fetchJson:Android.fetchText))){
+return new Promise(res=>{const id='f'+(++fetchSeq);fetchWaiters[id]=res;
+setTimeout(()=>{if(fetchWaiters[id]){delete fetchWaiters[id];res('')}},35000);
+if(hj){if(body)Android.fetchJsonH(id,url,body,hj);else Android.fetchTextH(id,url,hj)}
+else if(body)Android.fetchJson(id,url,body);else Android.fetchText(id,url)})}
+return fetch(url,{method:body?'POST':'GET',headers:Object.assign(
+body?{'Content-Type':'application/json'}:{},headers||{}),body:body||undefined})
+.then(r=>r.text()).catch(()=>'')}
+let diagLog=[];
+function diag(m){diagLog.push(m);const d=$('diag');
+if(d){d.style.display='block';d.textContent='Caption check:\n'+diagLog.join('\n')}}
+function parseJson3(text){try{const j=JSON.parse(text);
+return (j.events||[]).filter(e=>e.segs).map(e=>({
+start:e.tStartMs/1000,end:(e.tStartMs+(e.dDurationMs||2000))/1000,
+text:e.segs.map(x=>x.utf8||'').join('').replace(/\s+/g,' ').trim()})).filter(x=>x.text)}
+catch(e){return[]}}
+function parseXmlCaptions(text){
+try{const doc=new DOMParser().parseFromString(text,'text/xml');
+const out=[];
+doc.querySelectorAll('text').forEach(n=>{const st=parseFloat(n.getAttribute('start')||'0');
+const du=parseFloat(n.getAttribute('dur')||'2');
+const t=(n.textContent||'').replace(/\s+/g,' ').trim();
+if(t)out.push({start:st,end:st+du,text:t})});
+if(out.length)return out;
+doc.querySelectorAll('p').forEach(n=>{const st=parseInt(n.getAttribute('t')||'0')/1000;
+const du=parseInt(n.getAttribute('d')||'2000')/1000;
+const t=(n.textContent||'').replace(/\s+/g,' ').trim();
+if(t)out.push({start:st,end:st+du,text:t})});
+return out}catch(e){return[]}}
+function captionTracksFrom(html){
+const i=html.indexOf('"captionTracks":');if(i<0)return[];
+let j=html.indexOf('[',i),depth=0,inStr=false,esc=false;
+for(let k=j;k<html.length;k++){const c=html[k];
+if(esc){esc=false;continue}if(c==='\\'){esc=true;continue}
+if(c==='"')inStr=!inStr;if(inStr)continue;
+if(c==='[')depth++;if(c===']'&&--depth===0){
+try{return JSON.parse(html.slice(j,k+1))}catch(e){return[]}}}
+return[]}
+// Clients whose stream URLs do NOT need a PO token (yt-dlp's current
+// defaults, verified by downloading real streams). IOS / ANDROID /
+// ANDROID_VR URLs now 403 on googlevideo without a PO token, so they
+// are only fallbacks. VISIONOS also returns caption tracks.
+const YT_CLIENTS=[
+{name:'VISIONOS',id:'101',version:'1.02',
+ ua:'Mozilla/5.0 (Macintosh; Intel Mac OS X 15_7_3) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15',
+ ctx:{clientName:'VISIONOS',clientVersion:'1.02',deviceMake:'Apple',
+  deviceModel:'RealityDevice17,1',osName:'visionOS',
+  osVersion:'26.5.23O471',hl:'en',gl:'US'}},
+{name:'IOS_PRODUCER',id:'92',version:'0.147.945',
+ ua:'com.google.ios.youtubeproducer/0.147.945 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X;)',
+ ctx:{clientName:'IOS_PRODUCER',clientVersion:'0.147.945',deviceMake:'Apple',
+  deviceModel:'iPhone16,2',osName:'iPhone',osVersion:'18.3.2.22D82',hl:'en',gl:'US'}},
+{name:'IOS',id:'5',version:'21.26.4',
+ ua:'com.google.ios.youtube/21.26.4 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X;)',
+ ctx:{clientName:'IOS',clientVersion:'21.26.4',deviceMake:'Apple',
+  deviceModel:'iPhone16,2',osName:'iPhone',osVersion:'18.3.2.22D82',hl:'en',gl:'US'}},
+{name:'ANDROID_VR',id:'28',version:'1.60.19',apiFormatV2:true,
+ ua:'com.google.android.apps.youtube.vr.oculus/1.60.19 (Linux; U; Android 12L; eureka-user Build/SQ3A.220605.009.A1) gzip',
+ ctx:{clientName:'ANDROID_VR',clientVersion:'1.60.19',deviceMake:'Oculus',
+  deviceModel:'Quest 3',osName:'Android',osVersion:'12L',androidSdkVersion:32,hl:'en',gl:'US'}},
+{name:'ANDROID',id:'3',version:'21.26.364',
+ ua:'com.google.android.youtube/21.26.364 (Linux; U; Android 11) gzip',
+ ctx:{clientName:'ANDROID',clientVersion:'21.26.364',osName:'Android',
+  osVersion:'11',androidSdkVersion:30,hl:'en',gl:'US'}},
+{name:'TVHTML5_SIMPLY_EMBEDDED_PLAYER',id:'85',version:'2.0',
+ ua:'Mozilla/5.0 (ChromiumStylePlatform) Cobalt/Version',
+ ctx:{clientName:'TVHTML5_SIMPLY_EMBEDDED_PLAYER',clientVersion:'2.0',hl:'en',gl:'US'}}];
+async function tracksViaClient(id,cl){
+const headers={'User-Agent':cl.ua,'Content-Type':'application/json',
+'X-YouTube-Client-Name':cl.id,'X-YouTube-Client-Version':cl.version,
+'Origin':'https://www.youtube.com','Referer':'https://www.youtube.com/'};
+if(cl.apiFormatV2)headers['X-Goog-Api-Format-Version']='2';
+const body=JSON.stringify({context:{client:cl.ctx},videoId:id,
+playbackContext:{contentPlaybackContext:{html5Preference:'HTML5_PREF_WANTS'}},
+contentCheckOk:true,racyCheckOk:true});
+const text=await nativeFetch(
+'https://www.youtube.com/youtubei/v1/player?prettyPrint=false',body,headers);
+if(!text){diag(cl.name+': no answer (network blocked?)');return[]}
+try{const j=JSON.parse(text);
+if(j.__cfHttpError){diag(cl.name+': HTTP '+j.__cfHttpError);return[]}
+const ps=j.playabilityStatus&&j.playabilityStatus.status;
+const t=j.captions&&j.captions.playerCaptionsTracklistRenderer
+&&j.captions.playerCaptionsTracklistRenderer.captionTracks;
+diag(cl.name+': '+(ps||'?')+', '+(t?t.length:0)+' caption tracks');
+return t||[]}catch(e){diag(cl.name+': unreadable answer ('+text.length+' bytes)');return[]}}
+async function fetchTrack(track,pref,ua){
+const base=track.baseUrl.replace(/\\u0026/g,'&').replace(/&fmt=srv3/,'');
+const gated=/[?&]exp=xp[ev]/.test(base);
+const urls=[];
+if(track.languageCode!==pref)
+urls.push({u:base+'&fmt=json3&tlang='+pref,lang:pref});
+urls.push({u:base+'&fmt=json3',lang:track.languageCode},
+{u:base+'&fmt=vtt',lang:track.languageCode},
+{u:base,lang:track.languageCode});
+for(const item of urls){const u=item.u;
+const text=await nativeFetch(u,null,ua?{'User-Agent':ua}:null);
+if(!text){diag('  track '+track.languageCode+(gated?' (PO-token gated)':'')
++' -> empty answer');continue}
+let out=parseJson3(text);
+if(!out.length)out=parseXmlCaptions(text);
+if(!out.length)out=parseSrt(text);
+diag('  track '+track.languageCode+' -> '+out.length+' lines ('+text.length
++' bytes, language '+item.lang+')');
+if(out.length){out.lang=item.lang;return out}}
+return[]}
+function pickTrack(tracks,pref){
+return tracks.find(t=>t.languageCode===pref&&t.kind!=='asr')
+||tracks.find(t=>t.languageCode===pref)
+||tracks.find(t=>t.languageCode&&t.languageCode.startsWith(pref))
+||tracks.find(t=>t.languageCode==='en'&&t.kind!=='asr')
+||tracks.find(t=>t.languageCode==='en')||tracks[0]}
+async function captionsViaProxy(id,pref){
+// Piped/Invidious public instances were tested and are all dead
+// (521/410/403/timeout), so this route is disabled instead of
+// wasting time on every load.
+return[]}
+async function tryYouTubeCaptions(id){
+diagLog=[];diag('Loading captions for '+id+' …');
+const selected=$('lang').value;
+const pref={'roman-urdu':'hi'}[selected]||selected;
+for(const cl of YT_CLIENTS){
+const tracks=await tracksViaClient(id,cl);
+if(!tracks.length)continue;
+const out=await fetchTrack(pickTrack(tracks,pref),pref,cl.ua);
+if(out.length){diag('✓ Captions loaded via '+cl.name
++' in '+(out.lang||'unknown language'));
+return convertCaptionScript(out,out.lang,selected)||out}}
+const html=await nativeFetch('https://www.youtube.com/watch?v='
++encodeURIComponent(id)+'&hl=en',null,{'Cookie':'SOCS=CAI; CONSENT=YES+1'});
+const wt=captionTracksFrom(html||'');
+diag('Watch page: '+wt.length+' caption tracks');
+if(wt.length){const out=await fetchTrack(pickTrack(wt,pref),pref,null);
+if(out.length)return convertCaptionScript(out,out.lang,selected)||out}
+const prox=await captionsViaProxy(id,pref);
+if(prox.length){diag('✓ Captions loaded via public proxy');return prox}
+diag('✗ No captions could be loaded (0 caption tracks). Tap the '
++'✨ Auto-generate captions button right below this box — it is '
++'always there — and the phone will write captions from the audio. '
++'You can also add captions in the Caption editor, or load a .srt file.');
+showAutoCaptionsPrompt(true);
+return[]}
+async function trySidecarCaptions(url){
+for(const ext of ['.srt','.vtt']){
+try{const u=url.replace(/\.(mp4|webm|mov|m4v)(\?.*)?$/i,ext);
+if(u===url)continue;const r=await fetch(u);if(!r.ok)continue;
+const out=parseSrt(await r.text());if(out.length)return out}catch(e){}}
+return []}
+$('urlBtn').onclick=async()=>{
+const raw=$('url').value.trim();if(!raw){status('Paste a video link first.','err');return}
+let u;try{u=new URL(raw)}catch(e){status('That does not look like a valid link. Paste the full https:// link.','err');return}
+if(!/^https?:$/.test(u.protocol)){status('Only http:// and https:// links work here.','err');return}
+const host=u.hostname.replace(/^www\.|^m\./,'');
+const yt=youtubeId(u);
+$('urlBtn').disabled=true;
+try{
+if(yt){mode='youtube';embedId=yt;captionsDirty=false;
+videoKey='yt:'+yt;segs=[];segsLang='';captionCache={};selIdx=-1;renderTranscript();
+showYouTube(yt,0);
+status('✓ YouTube preview loaded. Trying to load captions…','ok');enableButtons();
+const loaded=await tryYouTubeCaptions(yt);
+if(!setSegs(loaded,'load')&&!segs.length)restoreSegs();
+if(segs.length)await ensureCaptionsLanguage();
+status(segs.length?`✓ YouTube preview loaded with ${segs.length} captions. Tap a line to jump there, then Create clip.`:
+'✓ YouTube preview loaded, but this video has no captions. Tap ✨ Auto-generate captions and the phone will write them from the audio.','ok');
+enableButtons();if(!segs.length)maybeAutoCaptions();return}
+if(host.endsWith('vimeo.com')){const m=u.pathname.match(/(\d+)/);
+if(!m){status('That Vimeo link has no video number in it.','err');return}
+mode='vimeo';embedId=m[1];captionsDirty=false;videoKey='vimeo:'+m[1];segs=[];segsLang='';captionCache={};selIdx=-1;if(!restoreSegs())renderTranscript();
+if(segs.length)await ensureCaptionsLanguage();
+showEmbed(`https://player.vimeo.com/video/${m[1]}?playsinline=1`);
+status('✓ Vimeo preview loaded. No captions yet — tap ✨ Auto-generate captions at the top, or add a captions (.srt) file.','ok');
+enableButtons();if(!segs.length)maybeAutoCaptions();return}
+if(/(^|\.)(twitch\.tv|facebook\.com|instagram\.com|tiktok\.com|x\.com|twitter\.com)$/.test(host)){
+status('This link type cannot play inside the app. Download the video file first, or use the desktop ClipForge with this link.','err');return}
+if(/\.(mp4|webm|mov|m4v|m3u8)(\?.*)?$/i.test(u.pathname+u.search)){
+mode='direct';captionsDirty=false;videoKey='url:'+u.href;segs=[];segsLang='';captionCache={};selIdx=-1;showVideo();status('Loading video link…');
+let loaded=false;
+try{const r=await fetch(u.href);if(!r.ok)throw new Error('HTTP '+r.status);
+const blob=await r.blob();if(!blob.size)throw new Error('empty file');
+$('video').src=URL.createObjectURL(blob);loaded=true;
+status('✓ Video link downloaded. You can find a moment and create a clip.','ok');
+}catch(e){$('video').src=u.href;
+status('Streaming the link directly. If clip creation is blocked by the site, download the file and choose it above.','ok')}
+const side=await trySidecarCaptions(u.href);
+if(!setSegs(side,'load')&&!segs.length)restoreSegs();
+if(segs.length)await ensureCaptionsLanguage();
+if(segs.length)status(`✓ Video loaded with ${segs.length} captions.`,'ok');
+else{status('✓ Video loaded. No captions found — tap ✨ Auto-generate captions.','ok');maybeAutoCaptions()}
+enableButtons();return}
+status('That link is a web page, not a video file. Paste a YouTube or Vimeo link, or a direct .mp4 / .webm link.','err');
+}finally{$('urlBtn').disabled=false}};
+$('url').addEventListener('keydown',e=>{if(e.key==='Enter')$('urlBtn').click()});
+function parseSrt(text){const out=[];
+for(const block of text.replace(/\r/g,'').split(/\n\s*\n/)){
+const m=block.match(/(\d+):(\d\d):(\d\d)[.,](\d+)\s*-->\s*(\d+):(\d\d):(\d\d)[.,](\d+)/);
+if(!m)continue;
+const t=(h,mi,s,ms)=>+h*3600+ +mi*60+ +s+ +ms/1000;
+const lines=block.split('\n').filter(l=>!l.includes('-->')&&!/^\d+$/.test(l.trim())&&l.trim()&&l.trim()!=='WEBVTT');
+const txt=lines.join(' ').replace(/<[^>]+>/g,'').trim();
+if(txt)out.push({start:t(m[1],m[2],m[3],m[4]),end:t(m[5],m[6],m[7],m[8]),text:txt});}
+return out}
+function renderTranscript(){
+const t=$('transcript');const keepScroll=t.scrollTop;
+t.innerHTML=segs.length?'<div class="hint">'+segs.length+' caption lines</div>'
+:'<div class="empty">No captions yet. Tap ✨ Auto-generate captions, load a link with captions, add a captions (.srt) file, or write your own in the Caption editor below.</div>';
+segs.forEach((s,i)=>{const b=document.createElement('button');b.className='line'+(i===selIdx?' sel':'');
+b.innerHTML=`<span class="time">${fmt(s.start)}</span><span></span>`;
+b.lastChild.textContent=s.text;
+b.onclick=()=>{loadEditor(i);selectMoment(Math.max(0,s.start-2),s.end+12,b)};
+t.appendChild(b)});t.scrollTop=keepScroll;enableButtons();updateStyleSamples();updateSeo();updateTimeline();updateAutoButtonVisibility(false)}
+$('srt').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+captionsDirty=false;setSegs(parseSrt(await f.text()),'srt');
+if(segs.length)await ensureCaptionsLanguage();
+status(segs.length?`✓ ${segs.length} captions loaded in ${LANGS[$('lang').value].name}`:'No captions found in that file.',segs.length?'ok':'err')};
+function selectMoment(start,end,el){$('start').value=fmtInput(start);$('end').value=fmtInput(end);updateTimeline();
+document.querySelectorAll('.line').forEach(x=>x.classList.remove('sel'));
+if(el)el.classList.add('sel');updateSeo();preview()}
+function doFind(){const q=$('find').value.trim().toLowerCase();
+const m=$('moments');
+if(!segs.length){m.innerHTML='<div class="status err">No transcript yet — captions did not load. See the caption check above, load a .srt file, or add captions in the editor below.</div>';return}
+if(!q){m.innerHTML='';return}
+const hits=segs.map((s,i)=>[s,i]).filter(([s])=>s.text.toLowerCase().includes(q));
+m.innerHTML=hits.length?'<div class="status ok">'+hits.length+' match(es) — tap one:</div>'
+:'<div class="status err">Not found in the transcript. Try another word.</div>';
+hits.slice(0,8).forEach(([s,i])=>{const b=document.createElement('button');b.className='line';
+b.innerHTML=`<span class="time">${fmt(s.start)}</span><span></span>`;
+b.lastChild.textContent=s.text;
+b.onclick=()=>{loadEditor(i);selectMoment(Math.max(0,s.start-2),s.end+12)};
+m.appendChild(b)})}
+$('findBtn').onclick=doFind;
+$('find').addEventListener('input',doFind);
+$('find').addEventListener('keydown',e=>{if(e.key==='Enter')doFind()});
+let lastCapKey='';
+function captionAt(t){const s=segs.find(x=>t>=x.start&&t<=x.end);
+const cap=$('cap'),anim=$('animation').value,st=curStyle;
+cap.style.color=$('capColor').value||('#'+st.primary);
+cap.style.fontFamily=st.font.includes('Mono')?'monospace':st.font.includes('Serif')?'serif':'system-ui,sans-serif';
+cap.style.fontWeight=$('capBold').checked?'900':'600';
+cap.style.fontStyle=st.italic?'italic':'normal';
+cap.style.fontSize=($('capSize').value||24)+'px';
+cap.style.textTransform=$('capUpper').checked?'uppercase':'none';
+cap.style.background=$('capBox').checked?('#'+(st.box||'000000')):'transparent';
+cap.style.borderRadius=$('capBox').checked?'10px':'0';
+cap.style.padding=$('capBox').checked?'6px 10px':'0';
+cap.style.bottom=$('capPos').value==='top'?'auto':$('capPos').value==='center'?'42%':'8%';
+cap.style.top=$('capPos').value==='top'?'6%':'auto';
+cap.style.textShadow=st.outline_width?`2px 2px 0 #${st.outline},-1px -1px 0 #${st.outline}`:'none';
+if(!s){if(forceText){const fk='force|'+forceText+'|'+anim+'|'+st.name
++'|'+$('capColor').value+$('capSize').value+$('capPos').value;
+if(fk!==lastCapKey){lastCapKey=fk;cap.innerHTML='';
+forceText.split(/\s+/).slice(0,8).forEach((w,i)=>{const sp=document.createElement('span');
+sp.textContent=w;if(i===0&&(anim==='word-pop'||anim==='karaoke'||st.karaoke))
+sp.style.color=$('capHi').value;cap.appendChild(sp);
+cap.appendChild(document.createTextNode(' '))});
+cap.className='';if(['fade','slide-up','bounce','scale-punch'].includes(anim)){
+void cap.offsetWidth;cap.className='anim-'+anim}}}else{cap.innerHTML='';lastCapKey=''}return}
+const words=s.text.split(/\s+/).slice(0,6);
+const prog=Math.min(.999,Math.max(0,(t-s.start)/Math.max(.1,s.end-s.start)));
+const active=Math.floor(prog*words.length);
+const key=s.start+'|'+anim+'|'+st.name+'|'+(anim==='word-pop'||anim==='karaoke'||anim==='typewriter'?active:'');
+if(key===lastCapKey)return;lastCapKey=key;
+let show=words;
+if(anim==='typewriter')show=words.slice(0,active+1);
+cap.innerHTML='';
+show.forEach((w,i)=>{const sp=document.createElement('span');sp.textContent=w;
+if((anim==='word-pop'||anim==='karaoke'||st.karaoke)&&i===active){
+sp.style.color=$('capHi').value||('#'+st.highlight);
+if(anim==='word-pop')sp.style.transform='scale(1.3)'}
+cap.appendChild(sp);cap.appendChild(document.createTextNode(' '))});
+cap.className='';
+if(['fade','slide-up','bounce','scale-punch'].includes(anim)){
+void cap.offsetWidth;cap.className='anim-'+anim}}
+function styleSampleText(){
+const typed=$('edText')?$('edText').value.trim():'';
+const src=typed||(selIdx>=0&&segs[selIdx]?segs[selIdx].text:'')
+||(segs[0]?segs[0].text:'Your caption here');
+return src.split(/\s+/).slice(0,4).join(' ')}
+function paintSample(el,st){
+const words=styleSampleText().split(/\s+/);
+el.innerHTML='';
+words.forEach((w,i)=>{const sp=document.createElement('span');
+sp.textContent=st.uppercase?w.toUpperCase():w;
+if(i===Math.min(1,words.length-1))sp.style.color='#'+st.highlight;
+el.appendChild(sp);el.appendChild(document.createTextNode(' '))});
+el.style.color='#'+st.primary;
+el.style.fontFamily=st.font.includes('Mono')?'monospace'
+:st.font.includes('Serif')?'serif':'system-ui,sans-serif';
+el.style.fontWeight=st.bold?'900':'600';
+el.style.fontStyle=st.italic?'italic':'normal';
+el.style.background=st.box?'#'+st.box:'transparent';
+el.style.borderRadius=st.box?'8px':'0';
+el.style.padding=st.box?'4px 10px':'0';
+el.style.textShadow=st.outline_width
+?'2px 2px 0 #'+st.outline+',-1px -1px 0 #'+st.outline:'none'}
+function updateStyleSamples(){
+document.querySelectorAll('.styleSample').forEach(el=>{
+const st=STYLES[+el.dataset.idx];if(st)paintSample(el,st)})}
+function renderStyles(){const q=$('styleSearch').value.trim().toLowerCase();
+const list=$('styleList');const keepScroll=list.scrollTop;list.innerHTML='';
+const hits=STYLES.filter(s=>!q||s.name.includes(q));
+hits.forEach(s=>{const b=document.createElement('button');
+b.className='styleItem'+(s.name===curStyle.name?' sel':'');
+const prev=document.createElement('span');prev.className='stylePreview';
+const sample=document.createElement('span');sample.className='styleSample';
+sample.dataset.idx=STYLES.indexOf(s);paintSample(sample,s);
+prev.appendChild(sample);
+const label=document.createElement('span');label.className='styleName';
+label.textContent=(s.name===curStyle.name?'✓ ':'')
++(STYLES.indexOf(s)+1)+'. '+s.name;
+b.appendChild(prev);b.appendChild(label);
+b.onclick=()=>{curStyle=s;renderStyles();syncEditorToStyle();updateSeo();lastCapKey='';
+forceText=(selIdx>=0&&segs[selIdx])?segs[selIdx].text
+:(segs[0]?segs[0].text:'Your caption here');
+$('styleStatus').textContent='Selected: '+s.name+' ('+STYLES.length+' styles)';
+captionAt($('video').currentTime||0)};
+list.appendChild(b)});
+if(!hits.length)list.innerHTML='<div class="empty">No style matches that search.</div>';
+list.scrollTop=keepScroll;
+$('styleStatus').textContent=hits.length+' of '+STYLES.length
++' styles · selected: '+curStyle.name}
+$('styleSearch').oninput=renderStyles;
+$('animation').onchange=()=>{lastCapKey='';captionAt($('video').currentTime||0);preview()};
+function renderLangGrid(){const g=$('langGrid');g.innerHTML='';
+Object.keys(LANGS).forEach(code=>{const b=document.createElement('button');
+b.type='button';b.className='langBtn'+($('lang').value===code?' sel':'');
+b.textContent=($('lang').value===code?'✓ ':'')+LANGS[code].name;
+b.onclick=()=>setLanguage(code);g.appendChild(b)})}
+async function setLanguage(code){
+if(!LANGS[code])return;
+const changed=$('lang').value!==code;
+$('lang').value=code;renderLangGrid();
+try{localStorage.setItem('cf-lang',code)}catch(e){}
+status('✓ Caption / SEO language: '+LANGS[code].name,'ok');
+updateSeo();
+if(!changed)return;
+// Captions already on screen are translated into the chosen language
+// (timings kept, edited lines included) — changing language must change
+// the captions themselves, not only the SEO pack.
+if(segs.length){
+if(segsLang===code){
+status('✓ Captions are already in '+LANGS[code].name
++' — SEO pack updated.','ok');return}
+// Instant, in place: translate the lines already here (cached
+// languages switch with no network at all). No video reload,
+// no auto-captions re-run, whatever happens.
+await translateCaptionsTo(code);
+updateSeo();return}
+if(mode==='none')return;
+if(mode==='youtube'&&embedId){
+status('Loading '+LANGS[code].name+' captions…');
+const loaded=await tryYouTubeCaptions(embedId);
+if(loaded.length){captionsDirty=false;setSegs(loaded,'load');
+if(segsLang!==code&&!(await translateCaptionsTo(code)))return;
+status('✓ '+segs.length+' captions in '+LANGS[code].name
++' — SEO pack updated.','ok');updateSeo();return}
+status('No '+LANGS[code].name+' captions on this video — '
++'making them from the audio…','ok');
+runAutoCaptions();return}
+if(mode!=='none'){
+status('Making '+LANGS[code].name+' captions from the audio…','ok');
+runAutoCaptions()}}
+$('lang').onchange=()=>setLanguage($('lang').value);
+try{const savedLang=localStorage.getItem('cf-lang');
+if(savedLang&&LANGS[savedLang])$('lang').value=savedLang}catch(e){}
+renderLangGrid();
+renderStyles();
+$('video').ontimeupdate=()=>captionAt($('video').currentTime);
+function preview(){playSelected()}
+$('previewBtn').onclick=preview;
+
+// ---- Format: Shorts 9:16 (default), Long 16:9, Square 1:1 ----
+const FORMATS={
+'9:16':{label:'▯ Shorts',sub:'9:16 vertical',cls:'f916',w:540,h:960},
+'16:9':{label:'▭ Long',sub:'16:9 horizontal',cls:'f169',w:960,h:540},
+'1:1':{label:'□ Square',sub:'1:1 square',cls:'f11',w:720,h:720}};
+let curFormat='9:16';
+try{const sf=localStorage.getItem('cf-format');if(sf&&FORMATS[sf])curFormat=sf}catch(e){}
+function renderFmtGrid(){const g=$('fmtGrid');g.innerHTML='';
+Object.keys(FORMATS).forEach(k=>{const f=FORMATS[k];
+const b=document.createElement('button');b.type='button';
+b.className='fmtBtn'+(k===curFormat?' sel':'');
+b.innerHTML=(k===curFormat?'✓ ':'')+f.label+'<small>'+f.sub+'</small>';
+b.onclick=()=>setFormat(k);g.appendChild(b)})}
+function setFormat(k){if(!FORMATS[k])return;curFormat=k;
+try{localStorage.setItem('cf-format',k)}catch(e){}
+$('stage').className='stage '+FORMATS[k].cls;
+renderFmtGrid();updateSeo();
+status('✓ Format: '+FORMATS[k].label.replace(/^\S+ /,'')+' '+k
++' — preview and clip will both be '+k+'.','ok')}
+$('stage').className='stage '+FORMATS[curFormat].cls;
+renderFmtGrid();
+// Quality: download stream AND final clip both follow it.
+// Lower quality = much faster download and smaller clip file.
+const QUALITIES=[360,480,720,1080];
+let curQuality=720;
+try{const sq=+localStorage.getItem('cf-quality');
+if(QUALITIES.includes(sq))curQuality=sq}catch(e){}
+function qualNote(q){return q<=360?'360p — fastest download, smallest file, soft picture'
+:q<=480?'480p — fast download, small file'
+:q<=720?'720p — balanced speed and sharpness (recommended)'
+:'1080p — sharpest, slowest download, biggest file'}
+function renderQualGrid(){const g=$('qualGrid');if(!g)return;g.innerHTML='';
+QUALITIES.forEach(q=>{const b=document.createElement('button');
+b.type='button';b.className='fmtBtn'+(q===curQuality?' sel':'');
+b.innerHTML=(q===curQuality?'✓ ':'')+q+'p<small>'
++(q<=480?'fast download':q===720?'balanced':'sharpest')+'</small>';
+b.onclick=()=>setQuality(q);g.appendChild(b)});
+const h=$('qualHint');if(h)h.textContent='Quality: '+qualNote(curQuality)
++'. Lower quality downloads faster.'}
+function setQuality(q){if(!QUALITIES.includes(q))return;curQuality=q;
+try{localStorage.setItem('cf-quality',String(q))}catch(e){}
+renderQualGrid();
+status('✓ Quality: '+qualNote(q)+'. Download and clip will both be '
++q+'p.','ok')}
+renderQualGrid();
+function pickByQuality(list){ // closest at-or-below chosen quality
+const sorted=list.slice().sort((a,b)=>(b.height||0)-(a.height||0));
+return sorted.find(f=>(f.height||0)<=curQuality)
+||sorted[sorted.length-1]||null}
+
+// ---- Timeline selector: drag handles, selected part highlighted ----
+// The preview plays only Start-End and stops at End.
+let tlPlaying=false;
+function actualDuration(){
+const v=$('video');
+if((mode==='file'||mode==='direct')&&v.duration&&isFinite(v.duration)&&v.duration>0)return v.duration;
+if(mode==='youtube'&&ytPlayer&&ytReady){try{const d=ytPlayer.getDuration();if(d&&isFinite(d)&&d>0)return d}catch(e){}}
+return 0}
+function tlDuration(){
+const a=actualDuration();if(a)return a;
+let d=Math.max(parseTime($('end').value)||0,30);
+segs.forEach(s=>{if(s.end>d)d=s.end});
+return d}
+function rangeNow(){
+let s=Math.max(0,parseTime($('start').value)||0);
+let e=parseTime($('end').value);if(isNaN(e)||e<=s)e=s+30;
+return[s,e]}
+function updateTimeline(){
+const dur=tlDuration();let[s,e]=rangeNow();
+const a=actualDuration();
+if(a){if(e>a)e=a;if(s>Math.max(0,a-0.5))s=Math.max(0,a-0.5);
+if(e<=s)e=Math.min(a,s+0.5);
+if(document.activeElement!==$('start')&&fmtInput(s)!==$('start').value)$('start').value=fmtInput(s);
+if(document.activeElement!==$('end')&&fmtInput(e)!==$('end').value)$('end').value=fmtInput(e)}
+const pct=t=>Math.min(100,Math.max(0,t/dur*100));
+$('tlSel').style.left=pct(s)+'%';
+$('tlSel').style.width=Math.max(0,pct(e)-pct(s))+'%';
+$('tlStartHandle').style.left=pct(s)+'%';
+$('tlEndHandle').style.left=pct(e)+'%';
+$('tlStartLabel').textContent=fmtInput(s);
+$('tlEndLabel').textContent=fmtInput(e);
+$('tlSelLabel').textContent='Selected '+fmtInput(e-s)+' of '+fmtInput(dur)}
+function setRange(s,e){
+const dur=tlDuration();
+s=Math.min(Math.max(0,s),Math.max(0,dur-0.5));
+e=Math.min(Math.max(s+0.5,e),dur);
+if(e<=s)e=Math.min(dur,s+0.5);
+$('start').value=fmtInput(s);$('end').value=fmtInput(e);
+updateTimeline();updateSeo()}
+function seekPreview(t,play){
+captionAt(t);
+if(mode==='youtube'){
+if(ytPlayer&&ytReady){ytPlayer.seekTo(t,true);if(play)ytPlayer.playVideo();else ytPlayer.pauseVideo()}
+return}
+if(mode==='vimeo')return;
+const v=$('video');if(!v.src)return;
+try{v.currentTime=t}catch(e){}
+if(play)v.play().catch(()=>{});else v.pause()}
+function playSelected(){
+const[s,e]=rangeNow();updateTimeline();
+if(mode==='vimeo'){showEmbed(`https://player.vimeo.com/video/${embedId}?playsinline=1&autoplay=1#t=${Math.floor(s)}s`);return}
+tlPlaying=true;seekPreview(s+0.05,true)}
+$('playSelBtn').onclick=playSelected;
+function currentPos(){
+if(mode==='youtube'&&ytPlayer&&ytReady){try{return ytPlayer.getCurrentTime()||0}catch(e){return 0}}
+return $('video').currentTime||0}
+setInterval(()=>{
+const dur=tlDuration(),t=currentPos();
+$('tlPlay').style.left=Math.min(100,Math.max(0,t/dur*100))+'%';
+if(tlPlaying){const[s,e]=rangeNow();
+if(t>=e){tlPlaying=false;
+if(mode==='youtube'&&ytPlayer&&ytReady)ytPlayer.pauseVideo();
+else $('video').pause();
+seekPreview(s,false)}}
+if(mode==='youtube')updateTimeline()},200);
+$('video').addEventListener('loadedmetadata',updateTimeline);
+$('video').addEventListener('durationchange',updateTimeline);
+$('start').addEventListener('input',updateTimeline);
+$('end').addEventListener('input',updateTimeline);
+(function(){
+const track=$('tlTrack');let drag=null;
+function timeAt(ev){const r=track.getBoundingClientRect();
+return Math.min(1,Math.max(0,(ev.clientX-r.left)/r.width))*tlDuration()}
+track.addEventListener('pointerdown',ev=>{
+ev.preventDefault();tlPlaying=false;
+const[s,e]=rangeNow(),t=timeAt(ev);
+let kind;
+if(ev.target.id==='tlStartHandle')kind='start';
+else if(ev.target.id==='tlEndHandle')kind='end';
+else if(ev.target.id==='tlSel')kind='move';
+else kind=Math.abs(t-s)<=Math.abs(t-e)?'start':'end';
+drag={kind,from:t,s,e};
+try{track.setPointerCapture(ev.pointerId)}catch(err){}
+if(kind==='start'){setRange(Math.min(t,e-0.5),e);seekPreview(rangeNow()[0],false)}
+if(kind==='end'){setRange(s,Math.max(t,s+0.5));seekPreview(rangeNow()[1],false)}});
+track.addEventListener('pointermove',ev=>{
+if(!drag)return;ev.preventDefault();
+const t=timeAt(ev),[s,e]=rangeNow();
+if(drag.kind==='start'){setRange(Math.min(t,e-0.5),e);seekPreview(rangeNow()[0],false)}
+else if(drag.kind==='end'){setRange(s,Math.max(t,s+0.5));seekPreview(rangeNow()[1],false)}
+else{const len=drag.e-drag.s;let ns=drag.s+(t-drag.from);
+ns=Math.min(Math.max(0,ns),Math.max(0,tlDuration()-len));
+setRange(ns,ns+len);seekPreview(ns,false)}});
+function endDrag(){if(!drag)return;drag=null;updateSeo();
+if(mode!=='none'&&mode!=='vimeo')playSelected()}
+track.addEventListener('pointerup',endDrag);
+track.addEventListener('pointercancel',endDrag)})();
+updateTimeline();
+
+// ---- Create clip: works for file, direct link, YouTube and Vimeo ----
+// YouTube/Vimeo: native cutter pulls just the selected seconds from the
+// stream (no whole-video download), then captions are burned in here.
+let clipSeq=0;const clipWaiters={};
+window.__cfClip=(id,result)=>{const w=clipWaiters[id];if(!w)return;
+delete clipWaiters[id];w(result)};
+window.__cfClipProgress=msg=>{$('clipStatus').textContent=msg;
+$('clipStatus').className='status'};
+function nativeMakeClip(videoUrl,audioUrl,start,end,ua){
+return new Promise(res=>{const id='c'+(++clipSeq);clipWaiters[id]=res;
+setTimeout(()=>{if(clipWaiters[id]){delete clipWaiters[id];
+res('error: clip cutting timed out after 15 minutes (slow network?)')}},900000);
+Android.makeClip(id,videoUrl,audioUrl||'',start,end,ua||'')})}
+async function youtubeStreamList(id){const out=[];
+for(const cl of YT_CLIENTS){
+const headers={'User-Agent':cl.ua,'Content-Type':'application/json',
+'X-YouTube-Client-Name':cl.id,'X-YouTube-Client-Version':cl.version,
+'Origin':'https://www.youtube.com','Referer':'https://www.youtube.com/'};
+if(cl.apiFormatV2)headers['X-Goog-Api-Format-Version']='2';
+const body=JSON.stringify({context:{client:cl.ctx},videoId:id,
+contentCheckOk:true,racyCheckOk:true});
+try{const j=JSON.parse(await nativeFetch(
+'https://www.youtube.com/youtubei/v1/player?prettyPrint=false',body,headers));
+const sd=j.streamingData||{};
+const prog=(sd.formats||[]).filter(f=>f.url);
+const progPick=pickByQuality(prog);
+if(progPick){
+diag('Stream via '+cl.name+': progressive '+(progPick.qualityLabel||''));
+out.push({video:progPick.url,audio:'',ua:cl.ua,
+label:cl.name+' '+(progPick.qualityLabel||'')})}
+const adap=sd.adaptiveFormats||[];
+const vids=adap.filter(f=>f.url&&f.mimeType&&f.mimeType.startsWith('video/mp4'));
+const auds=adap.filter(f=>f.url&&f.mimeType&&f.mimeType.startsWith('audio/mp4'))
+.sort((a,b)=>(b.bitrate||0)-(a.bitrate||0));
+const vidPick=pickByQuality(vids);
+if(vidPick&&auds.length){
+diag('Stream via '+cl.name+': '+(vidPick.qualityLabel||vidPick.height+'p')
++' video + audio');
+out.push({video:vidPick.url,audio:auds[0].url,ua:cl.ua,
+label:cl.name+' adaptive '+(vidPick.qualityLabel||'')});
+// Captions only need speech: lowest-bitrate audio downloads fastest.
+const lowAudio=auds[auds.length-1];
+out.push({video:'',audio:lowAudio.url,ua:cl.ua,
+label:cl.name+' audio-only',audioOnly:true})}
+if(!prog.length&&!vids.length)
+diag('Stream via '+cl.name+': none ('+
+((j.playabilityStatus||{}).status||'?')+')')}catch(e){diag('Stream via '+cl.name+': failed')}}
+return out}
+// Completely different route when googlevideo says 403 to every client:
+// Piped/Invidious proxy streams (their servers fetch from YouTube).
+async function proxyStreamList(id){
+// Piped/Invidious public instances were tested and are all dead
+// (521/410/403/timeout); VISIONOS/IOS_PRODUCER streams above are
+// the working route, so no proxy attempts are made.
+return[]}
+async function vimeoStream(id){
+try{const j=JSON.parse(await nativeFetch(
+'https://player.vimeo.com/video/'+encodeURIComponent(id)+'/config'));
+const prog=((j.request||{}).files||{}).progressive||[];
+const best=pickByQuality(prog.filter(f=>f.url));
+if(best)return{video:best.url,audio:'',ua:''}}catch(e){}
+return null}
+function waitEvent(el,ev,ms){return new Promise(res=>{
+const to=setTimeout(()=>res(false),ms||8000);
+el.addEventListener(ev,()=>{clearTimeout(to);res(true)},{once:true})})}
+async function waitForDuration(v){
+if(v.duration&&isFinite(v.duration)&&v.duration>0)return v.duration;
+await Promise.race([waitEvent(v,'loadedmetadata',8000),
+waitEvent(v,'durationchange',8000),waitEvent(v,'canplay',8000)]);
+return (v.duration&&isFinite(v.duration)&&v.duration>0)?v.duration:0}
+// start/end are times in the ORIGINAL video (for captions).
+// localStart is where that moment sits inside the file now loaded in
+// the preview: for a downloaded YouTube/Vimeo segment the file is only
+// the selected seconds long, so its local time starts near 0 even when
+// Start is 2:00 in the original. Mixing those two clocks was the
+// 'clip range is outside the video (duration 23s)' bug.
+async function recordCurrentClip(start,end,localStart,captionOffset){
+const v=$('video');
+if(!v.src)throw new Error('no video loaded');
+const dur=await waitForDuration(v);
+const len=Math.max(0.1,end-start);
+let recStart=Math.max(0,localStart==null?start:localStart);
+let recEnd=recStart+len;
+if(dur>0){
+if(recStart>=dur)recStart=Math.max(0,dur-len);
+recEnd=Math.min(dur,recStart+len);
+if(recEnd<=recStart){recStart=0;recEnd=dur}}
+if(!(recEnd>recStart))throw new Error('could not read this video file '
++'(duration '+(dur?Math.round(dur)+'s':'unknown')
++') — load the video again, then Create clip');
+v.muted=false;
+v.currentTime=recStart;
+await waitEvent(v,'seeked',6000);
+captionAt(start+0.05);
+const F=FORMATS[curFormat];
+const W=curFormat==='9:16'?curQuality:curFormat==='16:9'
+?Math.round(curQuality*16/9):curQuality;
+const H=curFormat==='9:16'?Math.round(curQuality*16/9)
+:curFormat==='16:9'?curQuality:curQuality;
+const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+const cx=cv.getContext('2d');let drawing=true;
+(function draw(){if(!drawing)return;
+const vw=v.videoWidth||W,vh=v.videoHeight||H;
+// Blurred fill behind + whole video fitted inside: the clip is exactly
+// the chosen format and no part of the video is cut off.
+const scB=Math.max(W/vw,H/vh)*1.15;
+cx.fillStyle='#000';cx.fillRect(0,0,W,H);
+try{cx.save();cx.filter='blur(28px) brightness(0.55)';
+cx.drawImage(v,(W-vw*scB)/2,(H-vh*scB)/2,vw*scB,vh*scB);cx.restore()}catch(e){}
+const sc=Math.min(W/vw,H/vh),dw=vw*sc,dh=vh*sc;
+try{cx.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh)}catch(e){}
+const tNow=v.currentTime+(captionOffset||0);
+const seg=segs.find(x=>tNow>=x.start&&tNow<=x.end);
+if(seg){const st=curStyle,anim=$('animation').value;
+const words=seg.text.split(/\s+/).slice(0,8);
+const prog=Math.min(.999,Math.max(0,(tNow-seg.start)/Math.max(.1,seg.end-seg.start)));
+const active=Math.floor(prog*words.length);
+const show=anim==='typewriter'?words.slice(0,active+1):words;
+const fs2=Math.round(($('capSize').value||24)*1.65*Math.min(W,H)/540);
+cx.font=($('capBold').checked?'900 ':'600 ')+fs2+'px system-ui,sans-serif';
+cx.textAlign='center';cx.textBaseline='middle';
+let label=show.join(' ');
+if($('capUpper').checked)label=label.toUpperCase();
+const y=$('capPos').value==='top'?H*0.09:$('capPos').value==='center'?H*0.5:H*0.875;
+if($('capBox').checked){const wdt=Math.min(W-30,cx.measureText(label).width+28);
+cx.fillStyle='#'+(st.box||'000000');cx.fillRect(W/2-wdt/2,y-fs2*.75,wdt,fs2*1.5)}
+cx.lineWidth=Math.max(2,fs2/9);cx.strokeStyle='#'+st.outline;
+cx.strokeText(label,W/2,y,W-30);
+cx.fillStyle=$('capColor').value;cx.fillText(label,W/2,y,W-30);
+if((anim==='word-pop'||anim==='karaoke'||st.karaoke)&&show[active]){
+const upto=show.slice(0,active).join(' ');
+const wAll=cx.measureText(label).width;
+const wUp=upto?cx.measureText(($('capUpper').checked?upto.toUpperCase():upto)+' ').width:0;
+cx.fillStyle=$('capHi').value;cx.textAlign='left';
+cx.fillText($('capUpper').checked?show[active].toUpperCase():show[active],
+W/2-wAll/2+wUp,y,W-30);cx.textAlign='center'}}
+requestAnimationFrame(draw)})();
+let stream;
+try{stream=cv.captureStream(30);
+const raw=v.captureStream?v.captureStream():v.mozCaptureStream();
+raw.getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){
+drawing=false;
+throw new Error('this phone browser cannot record video ('+e.message
++'). Use the desktop ClipForge for export.')}
+const mime=['video/webm;codecs=vp9,opus','video/webm','video/mp4']
+.find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+if(!mime){drawing=false;throw new Error('MediaRecorder not supported on this phone')}
+const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:4000000});
+const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+const done=new Promise(r=>rec.onstop=r);
+rec.start(250);
+await v.play();
+const t0=Date.now();
+await new Promise(res=>{const iv=setInterval(()=>{
+const left=Math.max(0,recEnd-v.currentTime);
+$('clipStatus').textContent='Recording clip with captions… '
++left.toFixed(1)+'s left — keep this screen open.';
+if(v.currentTime>=recEnd||v.ended||Date.now()-t0>(recEnd-recStart+15)*1000){
+clearInterval(iv);res()}},200)});
+v.pause();rec.stop();await done;drawing=false;
+const blob=new Blob(chunks,{type:mime.split(';')[0]});
+if(blob.size<2048)throw new Error('recorded clip came out empty');
+const buf=await blob.arrayBuffer();
+let bin='';const bytes=new Uint8Array(buf);
+for(let i=0;i<bytes.length;i+=8192)
+bin+=String.fromCharCode(...bytes.subarray(i,i+8192));
+const ext=mime.includes('mp4')?'mp4':'webm';
+const name='clipforge-clip-'+Date.now()+'.'+ext;
+if(window.Android&&Android.saveClip){
+const res=Android.saveClip(btoa(bin),name);
+if(res!=='ok')throw new Error('save failed: '+res);
+$('clipStatus').textContent='✓ '+curFormat+' clip saved to Downloads/ClipForge/'+name;
+}else{const a=document.createElement('a');
+a.href=URL.createObjectURL(blob);a.download=name;a.click();
+$('clipStatus').textContent='✓ Clip downloaded: '+name}
+$('clipStatus').className='status ok';
+updateSeo();
+$('seoCard').scrollIntoView({behavior:'smooth',block:'start'})}
+function seoKeywords(text){
+const stop=new Set(('the a an and or of to in is it this that with for on are was you your '
++'hai hain ka ki ke ko se me mein aur ye wo bhi nahi kar').split(' '));
+const freq={};
+(text.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)||[]).forEach(w=>{
+if(!stop.has(w))freq[w]=(freq[w]||0)+1});
+return Object.keys(freq).sort((a,b)=>freq[b]-freq[a]).slice(0,6)}
+function updateSeo(){
+const lang=LANGS[$('lang').value]||LANGS.en;
+const start=parseTime($('start').value),end=parseTime($('end').value);
+let clipSegs=segs.filter(x=>x.end>start&&x.start<end);
+if(!clipSegs.length)clipSegs=segs.slice(0,6);
+const clipText=clipSegs.map(x=>x.text).join(' ').replace(/\s+/g,' ').trim();
+const first=(clipSegs[0]?clipSegs[0].text:'').trim();
+const kw=seoKeywords(clipText);
+let title=first?first.replace(/\s+/g,' '):'Viral clip — watch till the end';
+if(title.length>62)title=title.slice(0,62).replace(/\s+\S*$/,'')+'…';
+if(curFormat==='9:16'&&!/#shorts/i.test(title))title+=' #shorts';
+const desc=(kw.length?kw.join(' ')+' — ':'')+lang.desc
++(clipText?'\n\n'+clipText.slice(0,220):'')
++'\n\n'+lang.hash;
+const hash=lang.hash+(kw.length?' '+kw.slice(0,3).map(w=>'#'+w).join(' '):'');
+const tags=lang.tags+(kw.length?', '+kw.join(', '):'');
+$('seoTitle').value=title;$('seoDesc').value=desc;
+$('seoHash').value=hash;$('seoTags').value=tags;
+$('seoComment').value=lang.comment;
+$('seoStatus').textContent='SEO pack ready in '+lang.name
++(clipText?' · made from '+clipSegs.length+' caption lines in Start–End'
+:' · load a video / captions and it fills itself from the words');
+$('seoStatus').className='status ok'}
+async function copyText(text,label){
+let ok=false;
+try{if(window.Android&&Android.copyText)ok=Android.copyText(text)==='ok'}catch(e){}
+if(!ok){try{await navigator.clipboard.writeText(text);ok=true}catch(e){}}
+if(!ok){const ta=document.createElement('textarea');ta.value=text;
+document.body.appendChild(ta);ta.select();
+try{ok=document.execCommand('copy')}catch(e){}ta.remove()}
+$('seoStatus').textContent=ok?'✓ Copied: '+label
+:'Copy blocked — long-press the box and copy manually.';
+$('seoStatus').className='status '+(ok?'ok':'err')}
+document.querySelectorAll('[data-copy]').forEach(b=>{
+b.onclick=()=>copyText($(b.dataset.copy).value,
+b.textContent.replace('📋 Copy ',''))});
+$('seoCopyAll').onclick=()=>copyText(
+'Title\n'+$('seoTitle').value+'\n\nDescription\n'+$('seoDesc').value
++'\n\nHashtags\n'+$('seoHash').value+'\n\nTags\n'+$('seoTags').value
++'\n\nFirst comment\n'+$('seoComment').value,'full SEO pack');
+$('seoRegen').onclick=()=>{updateSeo();
+$('seoStatus').textContent='✓ SEO pack regenerated from captions.'};
+['start','end'].forEach(id=>$(id).addEventListener('input',updateSeo));
+$('clipBtn').onclick=async()=>{
+const start=parseTime($('start').value),end=parseTime($('end').value);
+const fail=m=>{$('clipStatus').textContent=m;$('clipStatus').className='status err'};
+if(!(end>start)){fail('End must be after start. Type min:sec like 1:30, or plain seconds.');return}
+if(end-start>180){fail('Clip is longer than 3 minutes. Shorten Start–End.');return}
+if(mode==='none'){fail('Load a video first — paste a link or choose a file above.');return}
+$('clipBtn').disabled=true;
+try{
+if(mode==='youtube'||mode==='vimeo'){
+if(!(window.Android&&Android.makeClip)){
+fail('Stream clipping needs the ClipForge app. On desktop, run: clipforge "'
++$('url').value.trim()+'" --range '+start+'-'+end);return}
+$('clipStatus').textContent='Finding the video stream…';
+$('clipStatus').className='status';
+let cands=mode==='youtube'?(await youtubeStreamList(embedId))
+.filter(c=>c.video)
+:[await vimeoStream(embedId)].filter(Boolean);
+if(mode==='youtube'&&cands.length<8)
+cands=cands.concat(await proxyStreamList(embedId));
+if(!cands.length){fail('Could not get a downloadable stream for this video '
++'(private, age-restricted, live, or YouTube blocked it). '
++'Other ways, right here: download the video file and choose it above, '
++'or on desktop run: clipforge "'+$('url').value.trim()
++'" --range '+start+'-'+end);return}
+let local=null,lastErr='unknown';
+// Try each client's stream in turn — one client may be blocked
+// while another works.
+const maxTry=Math.min(8,cands.length);
+for(let i=0;i<maxTry;i++){const st=cands[i];
+if(i>0){$('clipStatus').textContent='That stream was blocked ('
++lastErr+') — trying '+(st.label||'another stream')
++' ('+(i+1)+'/'+maxTry+')…';
+$('clipStatus').className='status'}
+local=await nativeMakeClip(st.video,st.audio,start,end,st.ua);
+if(local&&!local.startsWith('error:'))break;
+lastErr=(local||'unknown').replace('error: ','');local=null;
+// A timeout means the native cutter may still be running — starting
+// another one would fight over the same download, so stop here.
+if(lastErr.includes('timed out'))break}
+if(!local){
+fail('Clip cutting failed: '+lastErr
++'. Try again, a shorter range, or choose the downloaded video file above.');return}
+showVideo();const v=$('video');
+v.crossOrigin='anonymous';v.src=local;
+const clipDur=await waitForDuration(v);
+// The native segment starts at the keyframe at/before Start, so the
+// selected moment sits (segment duration - selected length) into the
+// local file. Captions use original-video time = local + captionOffset.
+const localStart=clipDur>0?Math.max(0,clipDur-(end-start)):0;
+await recordCurrentClip(start,end,localStart,start-localStart);
+return}
+await recordCurrentClip(start,end,start,0);
+}catch(e){fail('Could not create the clip: '+e.message)}
+finally{$('clipBtn').disabled=false}};
+
+
+// ---- Auto-captions: no captions on the video? The phone listens to
+// the audio itself (offline Vosk model, downloaded once) and writes
+// timed captions. File/direct links are decoded here and sent as PCM;
+// YouTube/Vimeo audio is downloaded + decoded natively.
+let autoSeq=0;const autoWaiters={};
+window.__cfAuto=(id,b64)=>{const w=autoWaiters[id];if(!w)return;
+delete autoWaiters[id];
+try{w(JSON.parse(decodeURIComponent(escape(atob(b64)))))}
+catch(e){w({ok:false,error:'unreadable auto-caption result'})}};
+let lastAutoProgress=0;
+window.__cfAutoProgress=(msg,pct)=>{lastAutoProgress=Date.now();autoStatus(msg);
+const bar=$('autoBar');if(bar){bar.style.display='block';
+$('autoBarText').textContent='✨ '+msg;
+if(typeof pct==='number'&&pct>=0)$('autoBarFill').style.width=pct+'%'}};
+function hideAutoBar(){const bar=$('autoBar');if(bar)bar.style.display='none'}
+function autoStatus(m,cls=''){
+for(const id of['autoStatus','autoStatusTop']){const e=$(id);
+if(e){e.textContent=m;e.className='status '+cls}}}
+// The Auto-generate button must ALWAYS be visible — a top copy sits in
+// the Load video card (right under the caption check) plus the one in
+// Find a moment. When a video has no captions, the top button is
+// highlighted and brought into view so it can never be missed.
+function updateAutoButtonVisibility(scroll){
+for(const id of['autoBtnTop','autoBtn']){const b=$(id);if(!b)continue;
+b.style.display='block';b.style.visibility='visible';
+b.classList.toggle('noCaps',id==='autoBtnTop'&&!segs.length&&mode!=='none')}
+const top=$('autoBtnTop');
+if(top)top.textContent=!segs.length&&mode!=='none'
+?'✨ Auto-generate captions (selected part) — this video has none, tap here'
+:'✨ Auto-generate captions (selected part only)';
+const hint=$('autoTopHint');
+if(hint)hint.textContent=!segs.length&&mode!=='none'
+?'No captions were found on this video. Tap the button above and the phone will listen to the audio and write captions itself.'
+:'This button is always here. If the video has no captions, tap it and the phone will listen to the audio and write captions itself.';
+if(scroll&&top&&!segs.length)try{top.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}}
+function showAutoCaptionsPrompt(scroll){updateAutoButtonVisibility(!!scroll)}
+function setAutoButtonsDisabled(disabled){
+for(const id of['autoBtnTop','autoBtn','autoFullBtn']){
+const b=$(id);if(b)b.disabled=disabled}}
+function nativeAuto(call){return new Promise(res=>{
+const id='a'+(++autoSeq);autoWaiters[id]=res;lastAutoProgress=Date.now();
+const iv=setInterval(()=>{if(!autoWaiters[id]){clearInterval(iv);return}
+if(Date.now()-lastAutoProgress>300000){delete autoWaiters[id];
+clearInterval(iv);
+res({ok:false,error:'auto-captions got stuck (no progress for 5 minutes) — tap ✨ Auto-generate captions to try again'})}},15000);
+setTimeout(()=>{if(autoWaiters[id]){delete autoWaiters[id];
+clearInterval(iv);
+res({ok:false,error:'auto-captions timed out (very long video?) — tap ✨ Auto-generate captions to try again'})}},
+1800000);call(id)})}
+// Devanagari -> Roman Urdu (Hindi model output for spoken Urdu/Hindi)
+function devaToRoman(t){
+const cons={'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'ng','च':'ch','छ':'chh',
+'ज':'j','झ':'jh','ञ':'n','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n',
+'त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b',
+'भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh',
+'स':'s','ह':'h','ड़':'r','ढ़':'rh','क़':'q','ख़':'kh','ग़':'gh',
+'ज़':'z','फ़':'f'};
+const vow={'अ':'a','आ':'aa','इ':'i','ई':'ee','उ':'u','ऊ':'oo','ऋ':'ri',
+'ए':'e','ऐ':'ai','ओ':'o','औ':'au'};
+const matra={'ा':'aa','ि':'i','ी':'ee','ु':'u','ू':'oo','ृ':'ri','े':'e',
+'ै':'ai','ो':'o','ौ':'au','ं':'n','ँ':'n','ः':'h','ॉ':'o'};
+let out='';const chars=[...t];
+for(let i=0;i<chars.length;i++){const c=chars[i];
+if(cons[c]){let base=cons[c];
+if(chars[i+1]==='्'){out+=base;i++;continue}
+if(matra[chars[i+1]]){out+=base+matra[chars[i+1]];i++;continue}
+out+=base+'a';continue}
+if(vow[c]){out+=vow[c];continue}
+if(matra[c]){out+=matra[c];continue}
+if(c==='्')continue;
+out+=c}
+return out.replace(/a(?=\s|$)/g,'').replace(/\s+/g,' ').trim()}
+// Devanagari -> Urdu script (Hindi model output for spoken Urdu).
+// Approximate spelling, like Roman Urdu — editable in the editor.
+function devaToUrdu(t){
+const cons={'क':'ک','ख':'کھ','ग':'گ','घ':'گھ','ङ':'نگ','च':'چ','छ':'چھ',
+'ज':'ج','झ':'جھ','ञ':'ن','ट':'ٹ','ठ':'ٹھ','ड':'ڈ','ढ':'ڈھ','ण':'ن',
+'त':'ت','थ':'تھ','द':'د','ध':'دھ','न':'ن','प':'پ','फ':'پھ','ब':'ب',
+'भ':'بھ','म':'م','य':'ی','र':'ر','ल':'ل','व':'و','श':'ش','ष':'ش',
+'स':'س','ह':'ہ','ड़':'ڑ','ढ़':'ڑھ','क़':'ق','ख़':'خ','ग़':'غ',
+'ज़':'ز','फ़':'ف'};
+const vow={'अ':'ا','आ':'آ','इ':'ا','ई':'ای','उ':'ا','ऊ':'او','ऋ':'ر',
+'ए':'ے','ऐ':'اے','ओ':'او','औ':'او'};
+const matra={'ा':'ا','ि':'','ी':'ی','ु':'','ू':'و','ृ':'ر','े':'ے',
+'ै':'ے','ो':'و','ौ':'و','ं':'ں','ँ':'ں','ः':'','ॉ':'و'};
+let out='';const chars=[...t];
+for(let i=0;i<chars.length;i++){const c=chars[i];
+if(cons[c]){out+=cons[c];
+if(chars[i+1]==='्'){i++;continue}
+if(matra[chars[i+1]]!==undefined){out+=matra[chars[i+1]];i++;continue}
+continue}
+if(vow[c]){out+=vow[c];continue}
+if(matra[c]!==undefined){out+=matra[c];continue}
+if(c==='्')continue;
+out+=c}
+return out.replace(/\s+/g,' ').trim()}
+async function pcmFromVideo(range){
+const v=$('video');if(!v.src)throw new Error('no video loaded');
+autoStatus('Reading the audio from your video…');
+const resp=await fetch(v.src);
+if(!resp.ok)throw new Error('could not read the video audio (HTTP '
++resp.status+')');
+const buf=await resp.arrayBuffer();
+const AC=window.AudioContext||window.webkitAudioContext;
+const ctx=new AC();
+const audio=await ctx.decodeAudioData(buf.slice(0));
+const from=range?Math.min(range[0],audio.duration):0;
+const len=range?Math.max(0.5,Math.min(range[1],audio.duration)-from)
+:audio.duration;
+if(len>1800)throw new Error('selected part is longer than 30 minutes '
++'— select a shorter moment on the timeline');
+autoStatus('Preparing the selected audio ('+Math.round(len)+'s)…');
+const off=new OfflineAudioContext(1,Math.ceil(len*16000),16000);
+const src=off.createBufferSource();src.buffer=audio;
+src.connect(off.destination);src.start(0,from,len);
+const rendered=await off.startRendering();
+const data=rendered.getChannelData(0);
+const pcm=new Int16Array(data.length);
+for(let i=0;i<data.length;i++)
+pcm[i]=Math.max(-32768,Math.min(32767,Math.round(data[i]*32767)));
+return pcm}
+async function autoAttempt(lang,range){
+let result=null;
+if(mode==='youtube'||mode==='vimeo'){
+autoStatus('Finding the audio stream…');
+let cands=[];
+if(mode==='youtube'){
+const all=await youtubeStreamList(embedId);
+cands=all.filter(c=>c.audioOnly).concat(all.filter(c=>!c.audioOnly));
+cands=cands.concat(await proxyStreamList(embedId))}
+else{const vm=await vimeoStream(embedId);if(vm)cands=[vm]}
+if(!cands.length)throw new Error('could not get the audio stream '
++'(private, age-restricted, live, or blocked)');
+let lastErr='unknown';
+for(let i=0;i<Math.min(8,cands.length);i++){const st=cands[i];
+const url=st.audio||st.video;
+if(i>0)autoStatus('That audio stream was blocked ('+lastErr
++') — trying '+(st.label||'another stream')+'…');
+result=await nativeAuto(id=>Android.autoMediaRange
+?Android.autoMediaRange(id,url,st.ua||'',lang,
+range?range[0]:0,range?range[1]:0,videoKey)
+:Android.autoMedia(id,url,st.ua||'',lang));
+if(result&&result.ok)break;
+lastErr=(result&&result.error)||'unknown';result=null}
+if(!result)throw new Error(lastErr);
+}else{
+const pcm=await pcmFromVideo(range);
+let r=Android.autoPcmBegin();
+if(r!=='ok')throw new Error(r);
+const bytes=new Uint8Array(pcm.buffer);
+for(let i=0;i<bytes.length;i+=262144){
+let bin='';const chunk=bytes.subarray(i,i+262144);
+for(let j=0;j<chunk.length;j+=8192)
+bin+=String.fromCharCode(...chunk.subarray(j,j+8192));
+r=Android.autoPcmChunk(btoa(bin));
+if(r!=='ok')throw new Error(r);
+autoStatus('Sending audio to the speech model… '
++Math.round((i+chunk.length)*100/bytes.length)+'%')}
+result=await nativeAuto(id=>Android.autoPcmRun(id,lang));
+if(!result||!result.ok)
+throw new Error((result&&result.error)||'auto-captions failed');
+}
+let made=(result.segments||[]).filter(x=>x.text&&x.text.trim());
+// File mode recognised only the selected slice, timed from 0;
+// put it back on the original video clock.
+if(range&&mode!=='youtube'&&mode!=='vimeo')
+made=made.map(x=>({start:x.start+range[0],end:x.end+range[0],text:x.text}));
+if(lang==='roman-urdu')made=made.map(x=>({start:x.start,end:x.end,
+text:devaToRoman(x.text)})).filter(x=>x.text);
+if(lang==='ur')made=made.map(x=>({start:x.start,end:x.end,
+text:devaToUrdu(x.text)})).filter(x=>x.text);
+return{made,diag:result.diag||''}}
+// Which seconds already have auto-captions, per video + language.
+// Saved on the phone: reopening the same video/range is instant and
+// recognition never runs twice for the same seconds.
+function coveredKey(lang){return 'cf-covered-'+videoKey+'-'+lang}
+function coveredRanges(lang){try{return JSON.parse(
+localStorage.getItem(coveredKey(lang))||'[]')}catch(e){return[]}}
+function isCovered(lang,s,e){return coveredRanges(lang)
+.some(r=>r[0]<=s+0.05&&r[1]>=e-0.05)}
+function markCovered(lang,s,e){try{const list=coveredRanges(lang);
+list.push([Math.round(s*100)/100,Math.round(e*100)/100]);
+list.sort((a,b)=>a[0]-b[0]);
+const merged=[];for(const r of list){const last=merged[merged.length-1];
+if(last&&r[0]<=last[1]+0.1)last[1]=Math.max(last[1],r[1]);
+else merged.push(r.slice())}
+localStorage.setItem(coveredKey(lang),JSON.stringify(merged))}catch(err){}}
+function mergeAutoSegs(made,range,lang){
+const keep=range?segs.filter(x=>x.end<=range[0]+0.05||x.start>=range[1]-0.05):[];
+segs=keep.concat(made).sort((a,b)=>a.start-b.start);
+segsSource='auto';segsLang=lang;captionCache[lang]=segs;
+selIdx=-1;persistSegs();renderTranscript()}
+async function runAutoCaptions(scope){
+const lang=$('lang').value;
+if(mode==='none'){showAutoCaptionsPrompt(false);autoStatus('Load a video first — paste a link '
++'or choose a file above, then tap ✨ Auto-generate captions.','err');return}
+if(!(window.Android&&Android.autoPcmRun)){
+autoStatus('Auto-captions need the ClipForge app on the phone.','err');return}
+if($('autoBtn').disabled||($('autoBtnTop')&&$('autoBtnTop').disabled))return;
+const range=scope==='full'?null:rangeNow();
+if(range&&isCovered(lang,range[0],range[1])&&segsLang===lang
+&&segs.some(x=>x.end>range[0]&&x.start<range[1])){
+autoStatus('✓ Captions for '+fmtInput(range[0])+'–'+fmtInput(range[1])
++' are already saved on this phone — no need to make them again.','ok');
+return}
+setAutoButtonsDisabled(true);showAutoCaptionsPrompt(false);
+autoStatus(range?'Making captions for the selected part '
++fmtInput(range[0])+'–'+fmtInput(range[1])+' only ('
++Math.round(range[1]-range[0])+'s) — runs in the background, '
++'keep using the app or switch apps.':'Making captions for the '
++'whole video — this can take a while. Runs in the background.');
+try{
+let{ made,diag:diagInfo}=await autoAttempt(lang,range);
+let usedLang=lang;
+// Wrong-language speech is the common empty result (e.g. Urdu video,
+// English selected): automatically try the other built-in model and
+// keep whichever hears more speech.
+const alt=lang==='en'?'roman-urdu':(lang==='roman-urdu'||lang==='hi')?'en':null;
+const words=made.reduce((n,x)=>n+x.text.split(/\s+/).length,0);
+if(alt&&words<8){
+autoStatus('Very little '+LANGS[lang].name+' speech heard — '
++'trying '+LANGS[alt].name+' automatically…');
+try{const second=await autoAttempt(alt,range);
+const words2=second.made.reduce((n,x)=>n+x.text.split(/\s+/).length,0);
+if(words2>words){made=second.made;usedLang=alt;diagInfo=second.diag}
+else if(second.diag)diagInfo=second.diag
+}catch(e2){diag('Auto-captions '+LANGS[alt].name+' retry: '+e2.message)}}
+if(!made.length){
+autoStatus('No speech could be heard in this audio'
++(diagInfo?' ('+diagInfo+')':'')
++'. It may be music only, too quiet, or a language without a '
++'built-in model. Check the language above, turn the volume of '
++'the source up, then tap ✨ Auto-generate captions to try again '
++'— or write captions in the editor below.','err');
+diag('Auto-captions heard no speech. '+diagInfo);
+renderTranscript();return}
+captionsDirty=false;
+mergeAutoSegs(made,range,usedLang);
+if(range)markCovered(usedLang,range[0],range[1]);
+else markCovered(usedLang,0,Math.max(...made.map(x=>x.end),0));
+if(usedLang!==lang){
+$('lang').value=usedLang;renderLangGrid();
+try{localStorage.setItem('cf-lang',usedLang)}catch(e){}
+autoStatus('✓ Auto-captions made: '+made.length+' lines. The speech '
++'was '+LANGS[usedLang].name+', so language was switched to '
++LANGS[usedLang].name+' — captions and SEO pack now match. '
++'Tap any line to fix words, then Create clip.','ok')}
+else autoStatus('✓ Auto-captions made: '+made.length+' lines. '
++'Tap any line to fix words, then Create clip.','ok');
+status('✓ '+made.length+' auto-caption lines ready.','ok');
+updateSeo();
+}catch(e){diag('Auto-captions failed: '+e.message);
+autoStatus('Auto-captions failed: '+e.message
++' Tap ✨ Auto-generate captions to try again — details are in '
++'the Caption check box above.','err');renderTranscript()}
+finally{setAutoButtonsDisabled(false);hideAutoBar();
+updateAutoButtonVisibility(false)}}
+$('autoBtn').onclick=()=>runAutoCaptions('range');
+if($('autoBtnTop'))$('autoBtnTop').onclick=()=>runAutoCaptions('range');
+if($('autoFullBtn'))$('autoFullBtn').onclick=()=>runAutoCaptions('full');
+updateAutoButtonVisibility(false);
+// If the speech model is already on the phone, make captions by itself
+// when a video turns out to have none. First time (model download)
+// stays a tap, so 40 MB never downloads without asking.
+function maybeAutoCaptions(){
+showAutoCaptionsPrompt(true);
+try{const lang=$('lang').value;
+if(window.Android&&Android.autoModelReady
+&&Android.autoModelReady(lang)&&!segs.length&&mode!=='none'){
+const r=rangeNow();
+if(isCovered(lang,r[0],r[1])){restoreSegs();return}
+autoStatus('No captions on this video — making them for the selected '
++'part only, in the background…');
+runAutoCaptions('range')}
+else if(!segs.length&&mode!=='none')
+autoStatus('No captions on this video. Tap the ✨ Auto-generate '
++'captions button at the top (highlighted above) and the phone '
++'will write them from the audio.')}catch(e){showAutoCaptionsPrompt(true)}}
+
+// ---- Caption editor: edit text/timing/style here, live on preview ----
+function edStatus(m){$('edStatus').textContent=m}
+function loadEditor(i){selIdx=i;const s=segs[i];if(!s)return;
+$('edText').value=s.text;$('edStart').value=fmtInput(s.start);
+$('edEnd').value=fmtInput(s.end);
+document.querySelectorAll('#transcript .line').forEach((x,j)=>
+x.classList.toggle('sel',j===i));
+forceText=s.text;lastCapKey='';captionAt(s.start+0.01)}
+function afterCaptionChange(msg){
+captionsDirty=true;
+// Edited lines make translations of the old text stale.
+captionCache={};if(segsLang)captionCache[segsLang]=segs;
+persistSegs();renderTranscript();
+if(selIdx>=0&&segs[selIdx])loadEditor(selIdx);
+edStatus(msg+' ('+segs.length+' lines, saved on this phone)')}
+$('edApply').onclick=()=>{try{
+const text=$('edText').value.trim();
+const st=parseTime($('edStart').value),en=parseTime($('edEnd').value);
+if(!text){edStatus('Type the caption text first.');return}
+if(!(en>st)){edStatus('Line end must be after line start.');return}
+if(selIdx>=0&&segs[selIdx]){
+segs[selIdx]={start:st,end:en,text};
+segs.sort((a,b)=>a.start-b.start);
+selIdx=segs.findIndex(x=>x.start===st&&x.text===text);
+afterCaptionChange('✓ Line updated — preview and clip use the new text.')}
+else{segs.push({start:st,end:en,text});
+segs.sort((a,b)=>a.start-b.start);
+selIdx=segs.findIndex(x=>x.start===st&&x.text===text);
+afterCaptionChange('✓ Caption line added.')}
+}catch(e){edStatus('Could not save that line: '+e.message
++'. Your other '+segs.length+' lines are untouched.')}};
+// Add line NEVER touches the other lines: it inserts one new line right
+// after the selected line (or at the end), selects it, and puts the
+// cursor in the text box so it can be typed over straight away.
+$('edAdd').onclick=()=>{try{
+const before=segs.length;
+const sel=(selIdx>=0&&segs[selIdx])?segs[selIdx]:null;
+const typed=$('edText').value.trim();
+const start=sel?sel.end+0.1
+:(segs.length?segs[segs.length-1].end+0.1
+:Math.max(0,parseTime($('start').value)||0));
+const text=(typed&&(!sel||typed!==sel.text))?typed:'New caption';
+const next=segs.filter(x=>x.start>start).sort((a,b)=>a.start-b.start)[0];
+let end=start+3;
+if(next&&next.start-0.05>start+0.4)end=Math.min(end,next.start-0.05);
+const line={start:Math.round(start*100)/100,
+end:Math.round(end*100)/100,text};
+segs.push(line);segs.sort((a,b)=>a.start-b.start);
+selIdx=segs.indexOf(line);
+if(segs.length!==before+1)throw new Error('line count check failed');
+afterCaptionChange('✓ New line added after '+(sel?'the selected line':'the last line')
++' — type its text above and tap Apply.');
+$('edText').focus();$('edText').select();
+}catch(e){edStatus('Add line failed: '+e.message
++'. Your '+segs.length+' lines are still here.')}};
+$('edDelete').onclick=()=>{if(selIdx<0||!segs[selIdx]){
+edStatus('Tap a transcript line first, then delete.');return}
+segs.splice(selIdx,1);selIdx=-1;forceText='';
+captionsDirty=true;captionCache={};
+if(segsLang)captionCache[segsLang]=segs;
+persistSegs();renderTranscript();
+edStatus('✓ Line deleted. '+segs.length+' lines left, saved.')};
+$('pasteBtn').onclick=()=>{const raw=$('pasteText').value.trim();
+if(!raw){edStatus('Paste caption text first.');return}
+if(segs.length&&!confirm('Replace your '+segs.length
++' caption lines with the pasted text?'))return;
+let parts=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+if(parts.length===1)parts=raw.match(/[^.!?]+[.!?]*/g).map(x=>x.trim()).filter(Boolean);
+const st=Math.max(0,parseTime($('start').value)||0);
+const en=Math.max(st+parts.length,parseTime($('end').value)||st+30);
+const step=(en-st)/parts.length;
+segs=parts.map((text,i)=>({start:st+i*step,end:st+(i+1)*step,text}));
+segsLang=detectSegsLang(segs)||$('lang').value;
+selIdx=0;afterCaptionChange('✓ '+segs.length+' caption lines made.')};
+$('srtBtn').onclick=()=>{if(!segs.length){edStatus('No captions yet to download.');return}
+const ts=t=>{const h=String(Math.floor(t/3600)).padStart(2,'0'),
+m=String(Math.floor(t/60)%60).padStart(2,'0'),
+sec=String(Math.floor(t)%60).padStart(2,'0'),
+ms=String(Math.round(t%1*1000)).padStart(3,'0');return h+':'+m+':'+sec+','+ms};
+const body=segs.map((x,i)=>(i+1)+'\n'+ts(x.start)+' --> '+ts(x.end)+'\n'+x.text).join('\n\n');
+if(window.Android&&Android.saveClip){
+const res=Android.saveClip(btoa(unescape(encodeURIComponent(body))),
+'clipforge-captions.srt');
+edStatus(res==='ok'?'✓ Captions saved to Downloads/ClipForge/':'Save failed: '+res)}
+else{const a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([body],{type:'text/plain'}));
+a.download='clipforge-captions.srt';a.click();edStatus('✓ Captions downloaded.')}};
+['capPos','capSize','capColor','capHi','capBox','capBold','capUpper']
+.forEach(id=>{$(id).addEventListener('input',()=>{lastCapKey='';
+const t=selIdx>=0&&segs[selIdx]?segs[selIdx].start+0.01
+:($('video').currentTime||0);captionAt(t)})});
+function syncEditorToStyle(){const st=curStyle;
+$('capColor').value='#'+st.primary;$('capHi').value='#'+st.highlight;
+$('capBox').checked=!!st.box;$('capBold').checked=!!st.bold;
+$('capUpper').checked=!!st.uppercase;
+$('capPos').value=st.alignment===8?'top':st.alignment===5?'center':'bottom';
+$('capSize').value=Math.max(14,Math.min(44,Math.round(st.size/3)))}
+setInterval(()=>{if(mode==='youtube'&&ytPlayer&&ytReady&&ytPlayer.getCurrentTime){
+try{captionAt(ytPlayer.getCurrentTime())}catch(e){}}},250);
+
+let sampleTimer=null;
+$('edText').addEventListener('input',()=>{clearTimeout(sampleTimer);
+sampleTimer=setTimeout(updateStyleSamples,250)});
+syncEditorToStyle();updateSeo();
+</script></body></html>

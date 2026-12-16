@@ -1,0 +1,6 @@
+android/build/
+android/debug.keystore
+clipforge-web-out/
+__pycache__/
+*.pyc
+android/models/
