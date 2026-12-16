@@ -4,6 +4,14 @@
 
 OpusClip eats credits, deletes your clips after 3 days, and cuts clips mid-sentence. ClipForge runs on your own computer — your video is never uploaded, clips are unlimited, and they stay yours forever.
 
+## Demo
+
+![ClipForge demo](examples/demo.svg)
+
+Paste a link, pick the exact moment, get auto-captions in 8 languages
+(including Roman Urdu), choose from 80 caption styles, export in Shorts,
+long or square format — with a full SEO pack for every clip.
+
 ## Auto-captions (Android app)
 
 Video has no captions? Tap **✨ Auto-generate captions** in the app: it

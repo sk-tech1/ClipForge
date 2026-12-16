@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="ClipForge demo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0c18"/>
+      <stop offset="0.55" stop-color="#141b36"/>
+      <stop offset="1" stop-color="#2a1030"/>
+    </linearGradient>
+    <linearGradient id="fire" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff5a00"/>
+      <stop offset="1" stop-color="#ff9500"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <circle cx="850" cy="60" r="190" fill="#ff5a00" opacity="0.16"/>
+  <circle cx="80" cy="500" r="210" fill="#00aaff" opacity="0.13"/>
+
+  <!-- scissors mark -->
+  <g stroke-linecap="round">
+    <circle cx="445" cy="72" r="20" fill="none" stroke="#ff7800" stroke-width="9"/>
+    <circle cx="515" cy="72" r="20" fill="none" stroke="#00beff" stroke-width="9"/>
+    <line x1="458" y1="88" x2="522" y2="142" stroke="#ffffff" stroke-width="10"/>
+    <line x1="502" y1="88" x2="438" y2="142" stroke="#ffffff" stroke-width="10"/>
+  </g>
+  <text x="480" y="205" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="54" font-weight="bold" fill="#ffffff">ClipForge</text>
+
+  <!-- slide 1 -->
+  <g opacity="1">
+    <animate attributeName="opacity" values="1;1;0;0;0;0;1" keyTimes="0;0.2;0.25;0.45;0.7;0.95;1" dur="12s" repeatCount="indefinite"/>
+    <text x="480" y="285" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="36" font-weight="bold" fill="#ffffff">Long video? Turn it into viral Shorts.</text>
+    <rect x="255" y="330" width="450" height="54" rx="27" fill="url(#fire)"/>
+    <text x="480" y="366" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="23" font-weight="bold" fill="#ffffff">FREE • NO WATERMARK • NO CREDITS</text>
+  </g>
+
+  <!-- slide 2 -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0;0" keyTimes="0;0.2;0.25;0.45;0.5;0.95;1" dur="12s" repeatCount="indefinite"/>
+    <text x="480" y="285" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="36" font-weight="bold" fill="#ffffff">Paste a link. Pick the exact moment.</text>
+    <g>
+      <rect x="230" y="330" width="500" height="70" rx="18" fill="#161c30" stroke="#5a6ea0" stroke-width="2"/>
+      <rect x="390" y="338" width="190" height="54" rx="12" fill="none" stroke="#ffbe00" stroke-width="4"/>
+      <g fill="#ff6e00">
+        <rect x="410" y="352" width="10" height="26" rx="5"/><rect x="432" y="346" width="10" height="38" rx="5"/>
+        <rect x="454" y="350" width="10" height="30" rx="5"/><rect x="476" y="344" width="10" height="42" rx="5"/>
+        <rect x="498" y="352" width="10" height="26" rx="5"/><rect x="520" y="348" width="10" height="34" rx="5"/>
+        <rect x="542" y="354" width="10" height="22" rx="5"/>
+      </g>
+      <g fill="#5a6ea0">
+        <rect x="262" y="354" width="10" height="22" rx="5"/><rect x="292" y="350" width="10" height="30" rx="5"/>
+        <rect x="322" y="356" width="10" height="18" rx="5"/><rect x="612" y="352" width="10" height="26" rx="5"/>
+        <rect x="642" y="348" width="10" height="34" rx="5"/><rect x="672" y="356" width="10" height="18" rx="5"/>
+      </g>
+    </g>
+    <text x="480" y="450" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="24" fill="#cddcff">Complete-sentence cuts — never mid-sentence.</text>
+  </g>
+
+  <!-- slide 3 -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;0;0;1;1;0" keyTimes="0;0.2;0.45;0.5;0.55;0.7;0.75" dur="12s" repeatCount="indefinite"/>
+    <text x="480" y="285" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="36" font-weight="bold" fill="#ffffff">No captions? Generated offline.</text>
+    <g font-family="Verdana, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="middle">
+      <rect x="215" y="325" width="240" height="54" rx="27" fill="#1c2440" stroke="#6e82b4" stroke-width="2"/>
+      <text x="335" y="360" fill="#ffffff">English</text>
+      <rect x="505" y="325" width="240" height="54" rx="27" fill="url(#fire)"/>
+      <text x="625" y="360" fill="#ffffff">Roman Urdu</text>
+      <rect x="215" y="400" width="240" height="54" rx="27" fill="#1c2440" stroke="#6e82b4" stroke-width="2"/>
+      <text x="335" y="435" fill="#ffffff">Hindi</text>
+      <rect x="505" y="400" width="240" height="54" rx="27" fill="#1c2440" stroke="#6e82b4" stroke-width="2"/>
+      <text x="625" y="435" fill="#ffffff">8 languages</text>
+    </g>
+  </g>
+
+  <!-- slide 4 -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;0;0;0;1;1;0" keyTimes="0;0.45;0.7;0.75;0.78;0.82;0.97;1" dur="12s" repeatCount="indefinite"/>
+    <text x="480" y="285" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="36" font-weight="bold" fill="#ffffff">80 caption styles. Full SEO pack.</text>
+    <g font-family="Verdana, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="middle">
+      <rect x="170" y="330" width="180" height="54" rx="27" fill="#ff5a00"/>
+      <text x="260" y="365" fill="#ffffff">Shorts 9:16</text>
+      <rect x="390" y="330" width="180" height="54" rx="27" fill="#0096dc"/>
+      <text x="480" y="365" fill="#ffffff">Long 16:9</text>
+      <rect x="610" y="330" width="180" height="54" rx="27" fill="#28c878"/>
+      <text x="700" y="365" fill="#ffffff">Square 1:1</text>
+    </g>
+    <text x="480" y="450" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="24" fill="#cddcff">Title, description, hashtags, tags, first comment.</text>
+  </g>
+
+  <text x="480" y="512" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="19" fill="#8fa3cc">github.com/sk-tech1/ClipForge — free and open source</text>
+</svg>
